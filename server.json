@@ -3,7 +3,7 @@
   "name": "io.github.gaufire/usemo-mcp",
   "title": "UseMo",
   "description": "Create talking-head videos, AI avatars, product photos, headshots, ad creatives, and face swaps.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "websiteUrl": "https://usemo.com/agents",
   "repository": {
     "url": "https://github.com/gaufire/usemo-mcp",
@@ -13,6 +13,51 @@
     {
       "type": "streamable-http",
       "url": "https://api.usemo.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@usemo.com/sdk",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--yes"
+        },
+        {
+          "type": "named",
+          "name": "--package"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "usemo-mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "USEMO_API_KEY",
+          "description": "UseMo workspace API key (usm_...) from https://app.usemo.com/settings. Optional when using a saved USEMO_PROFILE.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "USEMO_PROFILE",
+          "description": "Named CLI profile created with usemo login --key-stdin --profile <name>.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "placeholder": "work"
+        }
+      ]
     }
   ]
 }

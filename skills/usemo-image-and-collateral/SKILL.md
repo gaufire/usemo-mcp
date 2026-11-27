@@ -35,7 +35,7 @@ Canonical references:
 
 - **Asset references in REST:** endpoints taking `AssetInput` (`input_image`, `face_reference`, `target_image`, `source_face`) expect `{"source_url": "https://..."}` or `{"asset_id": "<uuid>"}`.
 - **Ad copy claim check:** `usemo_create_ads_campaign` runs a deterministic claim check before dispatching jobs. Unverifiable medical/financial promises return `422` without charging credits; revise the hook/CTA rather than bypassing the check.
-- **Multi-job ad bundles:** `usemo_create_ads_campaign` returns `{ "jobs": { "<format>": { "job_id": "..." } } }` — poll each format's `job_id` independently.
+- **Multi-job ad bundles:** `usemo_create_ads_campaign` returns `{ "jobs": { "<format>": { "job_id": "..." } } }`; poll each format's `job_id` independently.
 - **Adult likeness consent:** `usemo_meme_face_swap` and `POST /api/v1/edit/face-swap` require `consent_confirmed: true` confirming explicit permission from the depicted adult.
 - **Idempotency:** pass `idempotency_key` (or `X-Idempotency-Key`) on every paid creation call.
 

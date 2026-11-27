@@ -4,7 +4,7 @@
 
 UseMo is a brand-aware AI creative suite and developer platform for teams. Connect Cursor, Claude Code, OpenAI Codex, VS Code, Gemini CLI, Grok Build, Windsurf, Cline, Claude, and ChatGPT to your UseMo workspace via OAuth 2.1 Streamable HTTP (`https://api.usemo.com/mcp`) or the `@usemo.com/sdk` CLI and local stdio MCP server (`Node.js >= 20`).
 
-UseMo orchestrates open-source and third-party base models (such as FLUX, SDXL, Wan, Seedance, and Seedream) behind workspace brand context, claim checking, and quality gates to produce asynchronous talking-head videos, digital-twin clips, marketing images, professional headshots, consented adult meme/GIF face swaps, multi-format ad bundles, social graphics, SEO articles, and `.pptx` presentation decks.
+UseMo orchestrates open-source and third-party base models (such as FLUX, SDXL, Wan, Qwen, Seedance, and Seedream) behind workspace brand context, claim checking, and quality gates to produce asynchronous talking-head videos, digital-twin clips, marketing images, professional headshots, consented adult meme/GIF face swaps, multi-format ad bundles, social graphics, SEO articles, and `.pptx` presentation decks.
 
 - **Agent & API Hub:** [https://usemo.com/agents](https://usemo.com/agents) ([Markdown](https://usemo.com/agents.md))
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
@@ -97,7 +97,7 @@ grok mcp add --transport http usemo https://api.usemo.com/mcp
 For terminal workflows, CI scripts, or MCP clients that prefer local stdio processes:
 
 ```bash
-npm install -g @usemo.com/sdk@0.1.0
+npm install -g @usemo.com/sdk@0.1.1
 printf '%s\n' "$USEMO_API_KEY" | usemo login --key-stdin --profile work
 usemo whoami --profile work --json
 ```
@@ -109,7 +109,7 @@ Configure stdio MCP ([`configs/stdio.json`](configs/stdio.json)):
   "mcpServers": {
     "usemo": {
       "command": "npx",
-      "args": ["--yes", "--package", "@usemo.com/sdk@0.1.0", "usemo-mcp"],
+      "args": ["--yes", "--package", "@usemo.com/sdk@0.1.1", "usemo-mcp"],
       "env": { "USEMO_PROFILE": "work" }
     }
   }
