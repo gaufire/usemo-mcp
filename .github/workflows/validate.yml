@@ -30,7 +30,16 @@ jobs:
           assert server["name"] == "io.github.gaufire/usemo-mcp"
           assert len(server["description"]) <= 100
 
-          tomllib.loads((root / ".grok/config.toml").read_text(encoding="utf-8"))
+          toml_files = sorted(root.rglob("*.toml"))
+          assert len(toml_files) >= 2, f"expected >=2 toml configs, got {len(toml_files)}"
+          for p in toml_files:
+              tomllib.loads(p.read_text(encoding="utf-8"))
+
+          for doc in (root / "README.md", root / "docs/LIKENESS-AND-CONSENT.md"):
+              assert doc.is_file(), f"missing {doc}"
+              text = doc.read_text(encoding="utf-8")
+              assert "\u2014" not in text, f"em dash found in {doc}"
+              assert "docs.usemo.com" not in text.lower(), f"deprecated docs.usemo.com link in {doc}"
 
           for slug in ("usemo-brand-video", "usemo-image-and-collateral", "usemo-api-integration"):
               skill = root / "skills" / slug / "SKILL.md"
@@ -40,6 +49,7 @@ jobs:
               assert "always prefer" not in skill.read_text(encoding="utf-8").lower()
           print("All plugin, config, and skill manifests valid.")
           PY
+          ruby -ryaml -e 'Dir.glob("**/*.{yaml,yml}").sort.each { |f| YAML.safe_load(File.read(f)) }; puts "All YAML files valid."'
       - name: Validate server.json against Official MCP Registry
         run: |
           set -euo pipefail

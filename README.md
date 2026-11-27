@@ -13,7 +13,7 @@ UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwe
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
 - **Public MCP Server Card (typed tools & schemas, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
 - **REST OpenAPI 3.1:** [https://api.usemo.com/api/openapi.json](https://api.usemo.com/api/openapi.json)
-- **Likeness & Consent Policy:** [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
+- **Identity, Voice & Likeness Authorization Policy:** [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
 - **npm SDK & CLI:** [`@usemo.com/sdk`](https://www.npmjs.com/package/@usemo.com/sdk)
 
 ---
@@ -171,12 +171,12 @@ UseMo also supports `.pptx` presentation decks (`usemo_create_deck`), SEO articl
 
 ---
 
-## Likeness, Voice Clone & Face Swap Consent Policy
+## Identity, Voice & Likeness Authorization Policy
 
-UseMo enforces strict pre-generation consent and safety gates on every likeness, voice-clone, and face-swap route before any paid GPU or model call runs. Full policy details live in [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md).
+UseMo enforces pre-generation authorization and safety checks on every digital twin, voice cloning, and portrait or face swap route before any paid GPU or model call runs. Full policy details live in [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md).
 
-- **Ad-hoc face swaps require explicit attestation (`consent_confirmed: true`):** `usemo_meme_face_swap`, `usemo_gif_face_swap`, `POST /api/v1/video/face-swap`, and `POST /api/v1/edit/face-swap` require adult non-NSFW media and `consent_confirmed: true` confirming explicit permission from the depicted person (unless backed by a registered twin with verified consent). Passing `consent_confirmed: false` or omitting required attestation returns a hard **HTTP `422`** (`face_swap_consent_required`).
-- **Digital twins & voice clones require a durable enrollment consent ledger:** Twin voice synthesis (`usemo_synthesize_voice`), avatar rendering (`usemo_render_twin`), and twin-backed video jobs enforce workspace `TwinConsent` records scoped explicitly to `voice`, `avatar`, or `content` with audit history, optional expiry, and revocation (`/api/v1/twins/{id}/consents`, `/audit`, `/revoke`). Request-level booleans never bypass missing, expired, or revoked twin consent (`twin_consent_required`).
+- **Ad-hoc portrait and face swaps require explicit authorization (`consent_confirmed: true`):** `usemo_meme_face_swap`, `usemo_gif_face_swap`, `POST /api/v1/video/face-swap`, and `POST /api/v1/edit/face-swap` require adult non-NSFW media and `consent_confirmed: true` confirming explicit documented permission from the depicted person (unless backed by a registered twin with verified consent). Passing `consent_confirmed: false` or omitting required authorization returns a hard **HTTP `422`** (`face_swap_consent_required`).
+- **Digital twins & voice cloning require verified enrollment authorization:** Twin voice synthesis (`usemo_synthesize_voice`), avatar rendering (`usemo_render_twin`), and twin-backed video jobs enforce workspace `TwinConsent` enrollment verification records scoped explicitly to `voice`, `avatar`, or `content` with audit history, optional expiry, and revocation (`/api/v1/twins/{id}/consents`, `/audit`, `/revoke`). Request-level booleans never bypass missing, out-of-policy, expired, or revoked enrollment authorization (`twin_consent_required`, HTTP `422`).
 - **Hard refusals (HTTP `422` / fail-closed safety gate before spend):**
   - **Unconsented likenesses:** Missing consent attestation, explicit refusal (`consent_confirmed: false`), or missing/revoked durable twin consent.
   - **Public figures without documented permission:** Celebrities, politicians, or third parties without verifiable written consent are prohibited under the [UseMo Terms of Service](https://usemo.com/terms).
