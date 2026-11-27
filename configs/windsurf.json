@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "usemo": {
+      "serverUrl": "https://api.usemo.com/mcp"
+    }
+  }
+}

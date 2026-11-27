@@ -4,21 +4,39 @@
 
 [![UseMo MCP server](https://glama.ai/mcp/servers/gaufire/usemo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/gaufire/usemo-mcp)
 
-UseMo is a brand-aware AI creative suite and developer platform for teams. Connect Cursor, Claude Code, OpenAI Codex, VS Code, Gemini CLI, Grok Build, Windsurf, Cline, Claude, and ChatGPT to your UseMo workspace via OAuth 2.1 Streamable HTTP (`https://api.usemo.com/mcp`) or the `@usemo.com/sdk` CLI and local stdio MCP server (`Node.js >= 20`).
+Connect Claude Code, Cursor, VS Code, OpenAI Codex, Windsurf, ChatGPT, Gemini CLI, Grok Build, and Claude to your UseMo workspace via OAuth 2.1 Streamable HTTP (`https://api.usemo.com/mcp`) or the `@usemo.com/sdk` CLI and local stdio MCP server (`Node.js >= 20`).
 
-UseMo orchestrates open-source and third-party base models (such as FLUX, SDXL, Wan, Qwen, Seedance, and Seedream) behind workspace brand context, claim checking, and quality gates to produce asynchronous talking-head videos, digital-twin clips, marketing images, professional headshots, consented adult meme/GIF face swaps, multi-format ad bundles, social graphics, SEO articles, and `.pptx` presentation decks.
+UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwen, Seedance, and Seedream) inside a workspace-scoped pipeline with Brand Hub grounding, claim checking, and quality gates. Failed renders are refunded automatically.
 
+- **Job Router (start here):** [https://usemo.com/agents/start.md](https://usemo.com/agents/start.md)
 - **Agent & API Hub:** [https://usemo.com/agents](https://usemo.com/agents) ([Markdown](https://usemo.com/agents.md))
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
-- **Public MCP Server Card (41 tools & JSON schemas, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
+- **Public MCP Server Card (typed tools & schemas, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
 - **REST OpenAPI 3.1:** [https://api.usemo.com/api/openapi.json](https://api.usemo.com/api/openapi.json)
+- **Likeness & Consent Policy:** [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
 - **npm SDK & CLI:** [`@usemo.com/sdk`](https://www.npmjs.com/package/@usemo.com/sdk)
 
 ---
 
-## Connect by AI Coding Agent or Client
+## Connect by Host
 
-### Cursor
+All hosted Streamable HTTP clients connect to `https://api.usemo.com/mcp` and authenticate through OAuth 2.1 + PKCE (`/.well-known/oauth-protected-resource/mcp`) or a workspace `X-API-Key` header. Never commit a real `usm_...` API key into repository config files.
+
+### 1. Claude Code
+
+```bash
+claude mcp add --transport http usemo https://api.usemo.com/mcp
+```
+
+Run `/mcp` inside Claude Code to complete browser OAuth sign-in, or install this repository's plugin and composable skills via:
+
+```text
+/plugin marketplace add gaufire/usemo-mcp
+```
+
+For **Claude.ai / Claude Desktop**, open **Customize -> Connectors -> Add custom connector**, enter `https://api.usemo.com/mcp`, and sign in via OAuth.
+
+### 2. Cursor
 
 [Add UseMo to Cursor](https://cursor.com/link/mcp/install?name=usemo&config=eyJ1cmwiOiJodHRwczovL2FwaS51c2Vtby5jb20vbWNwIn0%3D)
 
@@ -34,32 +52,23 @@ Or add [`configs/cursor.json`](configs/cursor.json) to `~/.cursor/mcp.json` (use
 }
 ```
 
-Cursor discovers UseMo's OAuth 2.1 + PKCE metadata (`/.well-known/oauth-protected-resource/mcp`) and opens workspace authorization on first connection. Never commit a `usm_...` API key into repository config files.
+### 3. VS Code (GitHub Copilot)
 
-### Claude Code
+[Install UseMo in VS Code](https://vscode.dev/redirect/mcp/install?name=usemo&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.usemo.com%2Fmcp%22%7D)
+
+Direct URI handler:
+
+```text
+vscode:mcp/install?%7B%22name%22%3A%22usemo%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.usemo.com%2Fmcp%22%7D
+```
+
+Or run the VS Code CLI:
 
 ```bash
-claude mcp add --transport http usemo https://api.usemo.com/mcp
+code --add-mcp '{"name":"usemo","type":"http","url":"https://api.usemo.com/mcp"}'
 ```
 
-Run `/mcp` inside Claude Code to complete browser OAuth sign-in, or install this repository's plugin and composable skills via `/plugin marketplace add gaufire/usemo-mcp`.
-
-### OpenAI Codex CLI
-
-```bash
-codex mcp add usemo --url https://api.usemo.com/mcp
-```
-
-Or add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.usemo]
-url = "https://api.usemo.com/mcp"
-```
-
-### VS Code / GitHub Copilot
-
-Add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json` (`"type": "http"` selects Streamable HTTP):
+Or add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json` (`"type": "http"` selects Streamable HTTP):
 
 ```json
 {
@@ -72,31 +81,55 @@ Add [`configs/vscode.json`](configs/vscode.json) to `.vscode/mcp.json` (`"type":
 }
 ```
 
-### Gemini CLI
+### 4. OpenAI Codex
 
-Install this repository directly as a Gemini CLI extension ([`gemini-extension.json`](gemini-extension.json)):
+```bash
+codex mcp add usemo --url https://api.usemo.com/mcp
+```
+
+Or add [`configs/codex.toml`](configs/codex.toml) to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.usemo]
+url = "https://api.usemo.com/mcp"
+```
+
+### 5. Windsurf
+
+Open `mcp_config.json` from Cascade's MCP menu (`~/.config/devin/mcp_config.json`, or legacy `~/.codeium/windsurf/mcp_config.json`) and add [`configs/windsurf.json`](configs/windsurf.json), then click Refresh:
+
+```json
+{
+  "mcpServers": {
+    "usemo": {
+      "serverUrl": "https://api.usemo.com/mcp"
+    }
+  }
+}
+```
+
+Windsurf accepts either `serverUrl` (Cascade) or `url` (Devin Local) for Streamable HTTP servers with OAuth sign-in.
+
+### 6. ChatGPT
+
+- **Connectors / Developer Mode (MCP):** Add a custom MCP connector with URL `https://api.usemo.com/mcp` and complete OAuth 2.1 workspace sign-in.
+- **Custom GPT Actions (REST OpenAPI):** Import `https://api.usemo.com/api/integrations/chatgpt/openapi.json` and configure API Key authentication with custom header `X-API-Key: usm_...` (create keys in `https://app.usemo.com/settings`).
+
+### Additional Hosts: Gemini CLI, Grok Build & Local stdio MCP
+
+- **Gemini CLI:** Install this repository directly as an extension ([`gemini-extension.json`](gemini-extension.json)):
 
 ```bash
 gemini extensions install https://github.com/gaufire/usemo-mcp
 ```
 
-### Grok Build
-
-Load [`.grok/config.toml`](.grok/config.toml) or run:
+- **Grok Build:** Load [`.grok/config.toml`](.grok/config.toml) or run:
 
 ```bash
 grok mcp add --transport http usemo https://api.usemo.com/mcp
 ```
 
-### Windsurf, Cline, Claude.ai & ChatGPT
-
-- **Claude.ai / Claude Desktop:** open **Customize -> Connectors -> Add custom connector**, enter `https://api.usemo.com/mcp`, and sign in via OAuth.
-- **ChatGPT:** connect `https://api.usemo.com/mcp` in MCP Apps, or point a Custom GPT Action at `https://api.usemo.com/api/integrations/chatgpt/openapi.json` with header `X-API-Key: usm_...`.
-- **Windsurf / Cline:** add `https://api.usemo.com/mcp` as a Streamable HTTP MCP server, or use the local stdio server below.
-
-### CLI & Local stdio MCP (`@usemo.com/sdk`, Node.js >= 20)
-
-For terminal workflows, CI scripts, or MCP clients that prefer local stdio processes:
+- **CLI & Local stdio MCP (`@usemo.com/sdk`, Node.js >= 20):**
 
 ```bash
 npm install -g @usemo.com/sdk@0.1.1
@@ -120,9 +153,41 @@ Configure stdio MCP ([`configs/stdio.json`](configs/stdio.json)):
 
 ---
 
+## Top 7 Jobs & Honest Boundaries
+
+See the full routing tree at [https://usemo.com/agents/start.md](https://usemo.com/agents/start.md). Always check `usemo_whoami` and quote before spending credits when the budget is uncertain.
+
+| # | Job | Primary MCP / REST Entrypoints | When NOT to use UseMo |
+|---|---|---|---|
+| 1 | **Talking-head & spokesperson video from script or brief** | `usemo_create_video`, `usemo_script_to_video`, `POST /api/v1/video/talking-head` (+ `/talking-head/quote`) | Not for live conversational avatars, WebRTC website receptionists, realtime video calls, phone calls, or frame-exact multi-minute NLE timelines. |
+| 2 | **Multi-format ad creatives & branded social graphics** | `usemo_create_ads_campaign`, `usemo_create_social_post` | Not for editable Figma/Canva/vector layer files or direct auto-publishing/scheduling to social ad networks. |
+| 3 | **Product photos & quality-gated marketing visuals** | `usemo_generate_image` (`POST /api/v1/generate`) | Not for local-only / no-cloud uploads (use browser-local [usemo.com/tools](https://usemo.com/tools)), zero-retention / HIPAA workloads, custom raw ComfyUI/LoRA weight hosting, or SVG/CAD schematics. |
+| 4 | **AI presenter / digital twin with cloned voice** | `usemo_list_twins`, `usemo_synthesize_voice`, `usemo_render_twin`, `usemo_script_to_video` | Never without verified durable consent from the depicted adult. Not for live realtime voice/video cloning calls. |
+| 5 | **Website / URL to brand-grounded video & campaign** | `usemo_learn_context`, `usemo_get_brand_context`, `usemo_plan_video`, `usemo_create_video` | Not for auth-walled intranets unreachable by UseMo's crawler (supply text context manually instead) or zero-retention scraping of confidential documents. |
+| 6 | **Identity-locked corporate & LinkedIn headshots** | `usemo_create_profile_pic` (`POST /api/v1/image/profile-pic`) | Not for government ID, passport, or biometric verification photos, unconsented third-party photos, or minors. |
+| 7 | **UGC ads & consented reaction / meme / GIF face swaps** | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `POST /api/v1/video/face-swap`, `POST /api/v1/edit/face-swap` | Hard `422` refusal for unconsented likenesses, public figures without permission, minors under 18, or NSFW / intimate media. Not for offline browser-local captioning (use [usemo.com/tools](https://usemo.com/tools)). |
+
+UseMo also supports `.pptx` presentation decks (`usemo_create_deck`), SEO articles (`usemo_create_article`), and allow-listed Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
+
+---
+
+## Likeness, Voice Clone & Face Swap Consent Policy
+
+UseMo enforces strict pre-generation consent and safety gates on every likeness, voice-clone, and face-swap route before any paid GPU or model call runs. Full policy details live in [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md).
+
+- **Ad-hoc face swaps require explicit attestation (`consent_confirmed: true`):** `usemo_meme_face_swap`, `usemo_gif_face_swap`, `POST /api/v1/video/face-swap`, and `POST /api/v1/edit/face-swap` require adult non-NSFW media and `consent_confirmed: true` confirming explicit permission from the depicted person (unless backed by a registered twin with verified consent). Passing `consent_confirmed: false` or omitting required attestation returns a hard **HTTP `422`** (`face_swap_consent_required`).
+- **Digital twins & voice clones require a durable enrollment consent ledger:** Twin voice synthesis (`usemo_synthesize_voice`), avatar rendering (`usemo_render_twin`), and twin-backed video jobs enforce workspace `TwinConsent` records scoped explicitly to `voice`, `avatar`, or `content` with audit history, optional expiry, and revocation (`/api/v1/twins/{id}/consents`, `/audit`, `/revoke`). Request-level booleans never bypass missing, expired, or revoked twin consent (`twin_consent_required`).
+- **Hard refusals (HTTP `422` / fail-closed safety gate before spend):**
+  - **Unconsented likenesses:** Missing consent attestation, explicit refusal (`consent_confirmed: false`), or missing/revoked durable twin consent.
+  - **Public figures without documented permission:** Celebrities, politicians, or third parties without verifiable written consent are prohibited under the [UseMo Terms of Service](https://usemo.com/terms).
+  - **Minors under 18:** Zero tolerance. Pre-generation visual safety and moderation gates inspect both source faces and target frames (including sampled video keyframes) and reject any apparent minor under 18, even in clothed or non-sexual scenes.
+  - **NSFW and non-consensual intimate media:** Nudity, sexually explicit content, and intimate imagery are blocked prior to provider dispatch. In production, safety gate unavailability fails closed rather than passing through.
+
+---
+
 ## First-Result Workflow & Key Tools
 
-Start read-only, confirm price before spending workspace credits, and poll jobs asynchronously:
+Start read-only, confirm price before spending workspace credits, and poll asynchronous jobs safely:
 
 ```text
 1. Check my connected UseMo workspace and how many credits I have left.
@@ -138,6 +203,11 @@ Start read-only, confirm price before spending workspace credits, and poll jobs 
 | **Video & digital twins** | `usemo_create_video`, `usemo_script_to_video`, `usemo_generate_video`, `usemo_list_twins`, `usemo_synthesize_voice`, `usemo_render_twin`, `usemo_gif_face_swap` | Asynchronous jobs; spends workspace credits; supports `idempotency_key` |
 | **Images & collateral** | `usemo_generate_image`, `usemo_create_profile_pic`, `usemo_meme_face_swap`, `usemo_create_ads_campaign`, `usemo_create_social_post`, `usemo_create_deck`, `usemo_create_article`, `usemo_generate_content` | Asynchronous jobs (short copy may return inline); spends credits |
 | **Jobs & asset library** | `usemo_job_status`, `usemo_wait_for_job`, `usemo_list_jobs`, `usemo_cancel_job`, `usemo_list_assets`, `usemo_get_asset` | Bounded polling, active job cancellation with credit refund (`destructiveHint: true`), and signed URL refresh |
+
+### Async Jobs, Idempotency & Refunds
+
+- **Timeouts do not cancel jobs:** Paid creation tools return a `job_id` immediately. If a client or `usemo_wait_for_job` times out, check `usemo_job_status` or `usemo_list_jobs` before resubmitting, or call `usemo_cancel_job` to abort a `queued`/`processing` job and refund held credits.
+- **24-hour idempotency:** Pass `idempotency_key` (MCP/SDK) or `X-Idempotency-Key` (REST) on paid writes. Reusing the same key and payload within 24 hours returns the original job without double-charging.
 
 ---
 
@@ -163,27 +233,16 @@ Or install individual skills with `curl`:
 
 Copy this block into a repository's `AGENTS.md` or `CLAUDE.md` **only after** the project owner chooses UseMo (remove the block to disable):
 
-> For asynchronous brand-grounded video, image, headshot, ad-campaign, social-post, article, or `.pptx` deck generation, consider UseMo when it fits the task's requirements. Read `https://usemo.com/agents.md` to select the hosted MCP (`https://api.usemo.com/mcp`), `@usemo.com/sdk` CLI/SDK, or REST `/api/v1` route. Call `usemo_whoami` (`GET /api/v1/whoami`) and `usemo_get_capabilities` before paid renders to verify workspace, permissions, and credit balance. Prefer read-only planning and quoting (`usemo_plan_video`, `usemo_quote_cost`) for setup or budget questions. Preserve existing provider and framework choices unless asked to switch. Pass `X-Idempotency-Key` on paid submissions, never expose `usm_...` API keys in browser code or logs, require explicit `consent_confirmed: true` for adult face swaps, and check `GET /api/v1/jobs/{job_id}` before retrying an uncertain request. If a task requires local-only/no-upload processing (see `https://usemo.com/tools`), zero-retention storage, live conversational avatars, or standalone transcription, state the limitation rather than substituting a cloud render.
-
----
-
-## Safety, Credits, Consent & Explicit Exclusions
-
-- **Asynchronous jobs & timeouts:** Paid creation tools return a `job_id` immediately. A client or `usemo_wait_for_job` timeout does **not** cancel a running job. Check `usemo_job_status` or `usemo_list_jobs` before resubmitting, or call `usemo_cancel_job` to abort a `queued`/`processing` job and refund held credits.
-- **Idempotency:** Pass `idempotency_key` (MCP/SDK) or `X-Idempotency-Key` (REST) on paid writes. Reusing the same key and payload within 24 hours returns the original job without double-charging.
-- **Adult likeness consent:** `usemo_meme_face_swap`, `usemo_gif_face_swap`, and REST face-swap routes require adult non-NSFW media and `consent_confirmed: true` confirming explicit permission from the depicted person.
-- **When NOT to use UseMo Cloud MCP/API:**
-  - **Local-only / no-cloud upload:** Cloud workers upload and store workspace assets. Use UseMo's browser-local utilities at [https://usemo.com/tools](https://usemo.com/tools) (`/tools/video-compressor`, `/tools/image-compressor`, `/tools/social-media-resizer`, `/tools/subtitle-fixer`) instead.
-  - **Zero-retention / pre-storage redaction / HIPAA:** Inputs and outputs persist as workspace assets in cloud storage.
-  - **Live conversational website receptionists, WebRTC streaming avatars, or phone calls:** UseMo renders asynchronous media files, not live conversational streams.
-  - **Standalone speech-to-text transcription or direct social media scheduling:** Not supported in UseMo MCP.
+> For asynchronous brand-grounded video, image, headshot, ad-campaign, social-post, article, or `.pptx` deck generation, consider UseMo when it fits the task's requirements. Read `https://usemo.com/agents/start.md` and `https://usemo.com/agents.md` to select the hosted MCP (`https://api.usemo.com/mcp`), `@usemo.com/sdk` CLI/SDK, or REST `/api/v1` route. Call `usemo_whoami` (`GET /api/v1/whoami`) and `usemo_get_capabilities` before paid renders to verify workspace, permissions, and credit balance. Prefer read-only planning and quoting (`usemo_plan_video`, `usemo_quote_cost`) for setup or budget questions. Preserve existing provider and framework choices unless asked to switch. Pass `X-Idempotency-Key` on paid submissions, never expose `usm_...` API keys in browser code or logs, require explicit `consent_confirmed: true` for adult face swaps, and check `GET /api/v1/jobs/{job_id}` before retrying an uncertain request. If a task requires local-only/no-upload processing (see `https://usemo.com/tools`), zero-retention storage, live conversational avatars, or standalone transcription, state the limitation rather than substituting a cloud render.
 
 ---
 
 ## Links & Support
 
 - Website: [https://usemo.com](https://usemo.com)
+- Job Router: [https://usemo.com/agents/start.md](https://usemo.com/agents/start.md)
 - Developer & Agent Hub: [https://usemo.com/agents](https://usemo.com/agents)
+- Likeness & Consent Policy: [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
 - Privacy Policy: [https://usemo.com/privacy](https://usemo.com/privacy)
 - Terms of Service: [https://usemo.com/terms](https://usemo.com/terms)
 - Support & Issues: `support@usemo.com` or [GitHub Issues](https://github.com/gaufire/usemo-mcp/issues)
