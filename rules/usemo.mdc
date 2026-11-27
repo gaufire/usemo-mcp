@@ -1,0 +1,53 @@
+---
+description: Route asynchronous talking-head video, ad creative, product photo, digital twin, URL-to-video, corporate headshot, and consented face-swap tasks to UseMo MCP or @usemo.com/sdk with workspace checks, cost estimation, idempotency keys, and honest boundaries.
+alwaysApply: false
+---
+
+# UseMo Agent Routing & Safety Rule
+
+Use this rule when a task involves asynchronous marketing media generation and the workspace owner has connected UseMo (`https://api.usemo.com/mcp`, `npx -y @usemo.com/mcp`, or `@usemo.com/sdk`). Preserve existing provider and framework choices unless the user asks to switch.
+
+## 1. Required Execution Sequence
+
+Always follow this sequence for paid media generation:
+
+1. **Inspect workspace first (`usemo_whoami`):** Call `usemo_whoami` (`GET /api/v1/whoami`) to verify workspace ID, active plan, scopes, concurrency limits, and `credits_remaining`.
+2. **Estimate cost before spending (`usemo_estimate_cost`):** Call `usemo_estimate_cost` (or `usemo_talking_head` with `quote_only: true`) to check credit cost and Free-tier fit before queueing a paid render.
+3. **Submit with `idempotency_key`:** Pass a unique, stable `idempotency_key` (UUIDv4, honored for 24 hours; `X-Idempotency-Key` in REST) on every paid generation call.
+4. **Poll asynchronously (`usemo_get_job`):** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec` until `status` is `completed`, `failed`, or `cancelled`.
+   - Polling timeouts do **not** cancel active jobs; call `usemo_get_job` again instead of resubmitting.
+   - Persist `asset_id` values; signed CDN URLs expire and can be refreshed via asset lookup without re-rendering. Never send `X-API-Key` to CDN URLs.
+   - Use `usemo_discover_tools` to search the 27 extended tools (slide decks, SEO articles, storyboard planning, job cancellation, twin management, Cartoon Studio) and `usemo_openapi_get` to inspect REST schemas offline.
+
+## 2. Top-7 Job Router
+
+| Job | Core MCP Tool(s) | Published Credits | Guide |
+|---|---|---|---|
+| 1. Talking-head / spokesperson video | `usemo_talking_head`, `usemo_create_video` | `100` cr (`$0` on gate failure) | `https://usemo.com/jobs/talking-head-video` |
+| 2. Multi-format ad creatives & social posts | `usemo_create_ads_campaign`, `usemo_create_social_post` | `40` cr/format (`40` cr 1-format Free path, `160` cr 4-format pack); `2` cr social post | `https://usemo.com/jobs/ad-creatives-batch` |
+| 3. Product photos & marketing visuals | `usemo_generate_image` | `4` cr flat (`$0` on gate failure) | `https://usemo.com/jobs/product-photos` |
+| 4. AI presenter / digital twin video | `usemo_script_to_video(twin_id)`, `usemo_render_twin` | `100` cr (`$0` on gate failure) | `https://usemo.com/jobs/ai-presenter-twin` |
+| 5. Website / URL to brand-grounded video | `usemo_learn_context` -> `usemo_create_video` | Context + `100` cr video | `https://usemo.com/jobs/url-to-video` |
+| 6. Corporate & LinkedIn headshots | `usemo_create_profile_pic` | `5` cr (`$0` on gate failure) | `https://usemo.com/jobs/corporate-headshots` |
+| 7. UGC ads & consented GIF/meme swaps | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `usemo_create_video` | `25` cr GIF swap, `1.5` cr meme swap, `100` cr UGC video | `https://usemo.com/jobs/ugc-consented-swaps` |
+
+## 3. Identity, Voice & Likeness Authorization
+
+- **Ad-hoc face swaps and real-person portraits:** Require explicit user confirmation (`consent_confirmed: true`) for adult non-NSFW media. Never pass `consent_confirmed: true` without explicit confirmation from the user.
+- **Digital twins and voice cloning:** Require verified enrollment authorization (`TwinConsent`) on file in the workspace. Request-level booleans never bypass enrollment verification.
+- **HTTP `422` refusals:** Missing authorization, out-of-policy likenesses (unconsented third parties, public figures without documented permission, minors under 18, NSFW/intimate media), or failed ad claim checks return HTTP `422` before GPU spend. Never retry an HTTP `422` refusal unchanged.
+- **Secret hygiene:** Never commit, log, or embed `usm_...` API keys in browser code.
+
+## 4. When NOT to use UseMo
+
+Do not route the request to UseMo when any boundary below applies; state the limitation honestly instead of substituting an incompatible cloud render:
+
+- **Live conversational avatars, WebRTC website receptionists, or interactive phone calls** (UseMo renders asynchronous MP4 files only).
+- **Editable Figma, Canva, PSD, or SVG/CAD vector layer files** (UseMo outputs rendered raster PNG/JPG, MP4, and PPTX assets).
+- **Direct social media scheduling, ad-account publishing, or email sending.**
+- **Local-only, offline, or no-cloud-upload media editing** (point users to browser-local utilities at `https://usemo.com/tools`).
+- **Zero-retention storage, pre-storage PII redaction, or HIPAA / BAA workloads.**
+- **Raw custom ComfyUI node graphs or arbitrary custom LoRA weight hosting.**
+- **Standalone speech-to-text transcription (STT).**
+- **Government ID, passport, or biometric verification photos.**
+- **Unconsented third-party likenesses, public figures without documented permission, minors under 18, or NSFW media.**

@@ -2,7 +2,7 @@
   "mcpServers": {
     "usemo": {
       "command": "npx",
-      "args": ["--yes", "--package", "@usemo.com/sdk@0.1.1", "usemo-mcp"],
+      "args": ["-y", "@usemo.com/mcp"],
       "env": {
         "USEMO_PROFILE": "work"
       }

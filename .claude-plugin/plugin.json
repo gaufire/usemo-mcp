@@ -1,7 +1,7 @@
 {
   "name": "usemo",
   "displayName": "UseMo",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Create talking-head & AI avatar videos, studio product photos, corporate headshots, Instagram/YouTube/LinkedIn ad creatives, consented GIF/meme face swaps, social posts, and SEO articles from Claude Code.",
   "author": {
     "name": "UseMo",
@@ -17,6 +17,21 @@
     "talking-head",
     "digital-twin",
     "image-generation",
+    "ad-creative",
+    "corporate-headshots",
     "presentations"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": [
+    "./skills/usemo-brand-video",
+    "./skills/usemo-image-and-collateral",
+    "./skills/usemo-api-integration",
+    "./skills/usemo-talking-head-video",
+    "./skills/usemo-ad-creatives-batch",
+    "./skills/usemo-product-photos",
+    "./skills/usemo-ai-presenter-twin",
+    "./skills/usemo-url-to-video",
+    "./skills/usemo-corporate-headshots",
+    "./skills/usemo-ugc-consented-swaps"
   ]
 }

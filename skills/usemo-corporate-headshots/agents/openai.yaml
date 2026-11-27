@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo Corporate Headshots"
+  short_description: "Generate identity-locked corporate & LinkedIn headshots (5 cr)"
+  default_prompt: "Use $usemo-corporate-headshots to check credits, estimate cost, and generate a corporate headshot from a consented adult photo."

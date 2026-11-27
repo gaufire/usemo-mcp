@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo Ad Creatives Batch"
+  short_description: "Generate 1-to-4 format ad packs (40-160 cr) & social posts (2 cr)"
+  default_prompt: "Use $usemo-ad-creatives-batch to check credits, estimate cost for an Instagram ad or 4-format pack, and generate on-brand ad creatives."

@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Validate JSON, TOML, YAML, skills, and secret hygiene
+      - name: Validate JSON, TOML, YAML, skills, rules, templates, and secret hygiene
         run: |
           python3 - <<'PY'
           import json
@@ -29,25 +29,63 @@ jobs:
           server = json.loads((root / "server.json").read_text(encoding="utf-8"))
           assert server["name"] == "io.github.gaufire/usemo-mcp"
           assert len(server["description"]) <= 100
+          assert server["packages"][0]["identifier"] == "@usemo.com/mcp"
+          assert server["packages"][0]["version"] == "0.1.1"
 
           toml_files = sorted(root.rglob("*.toml"))
           assert len(toml_files) >= 2, f"expected >=2 toml configs, got {len(toml_files)}"
           for p in toml_files:
               tomllib.loads(p.read_text(encoding="utf-8"))
 
-          for doc in (root / "README.md", root / "docs/LIKENESS-AND-CONSENT.md"):
-              assert doc.is_file(), f"missing {doc}"
-              text = doc.read_text(encoding="utf-8")
-              assert "\u2014" not in text, f"em dash found in {doc}"
-              assert "docs.usemo.com" not in text.lower(), f"deprecated docs.usemo.com link in {doc}"
+          expected_skills = (
+              "usemo-brand-video",
+              "usemo-image-and-collateral",
+              "usemo-api-integration",
+              "usemo-talking-head-video",
+              "usemo-ad-creatives-batch",
+              "usemo-product-photos",
+              "usemo-ai-presenter-twin",
+              "usemo-url-to-video",
+              "usemo-corporate-headshots",
+              "usemo-ugc-consented-swaps",
+          )
 
-          for slug in ("usemo-brand-video", "usemo-image-and-collateral", "usemo-api-integration"):
+          checked_docs = [
+              root / "README.md",
+              root / "docs/LIKENESS-AND-CONSENT.md",
+              root / "rules/usemo.mdc",
+              root / "templates/AGENTS.md",
+          ]
+          for slug in expected_skills:
               skill = root / "skills" / slug / "SKILL.md"
               yaml_file = root / "skills" / slug / "agents" / "openai.yaml"
               assert skill.is_file(), f"missing {skill}"
               assert yaml_file.is_file(), f"missing {yaml_file}"
-              assert "always prefer" not in skill.read_text(encoding="utf-8").lower()
-          print("All plugin, config, and skill manifests valid.")
+              checked_docs.append(skill)
+
+          for doc in checked_docs:
+              assert doc.is_file(), f"missing {doc}"
+              text = doc.read_text(encoding="utf-8")
+              assert "\u2014" not in text, f"em dash found in {doc}"
+              assert "docs.usemo.com" not in text.lower(), f"deprecated docs.usemo.com link in {doc}"
+              assert "always prefer" not in text.lower(), f"biased routing text in {doc}"
+
+          # Verify all 10 skills are registered in host plugin manifests
+          for manifest_rel, key_path in (
+              (".cursor-plugin/plugin.json", ("skills",)),
+              (".claude-plugin/plugin.json", ("skills",)),
+              ("gemini-extension.json", ("skills",)),
+              ("plugin.json", ("extensions", "com.usemo", "skills")),
+          ):
+              node = json.loads((root / manifest_rel).read_text(encoding="utf-8"))
+              for k in key_path:
+                  node = node[k]
+              normalized = [s.removeprefix("./") for s in node]
+              for slug in expected_skills:
+                  expected_path = f"skills/{slug}"
+                  assert expected_path in normalized, f"{expected_path} missing from {manifest_rel}"
+
+          print("All plugin, config, rule, template, and skill manifests valid.")
           PY
           ruby -ryaml -e 'Dir.glob("**/*.{yaml,yml}").sort.each { |f| YAML.safe_load(File.read(f)) }; puts "All YAML files valid."'
       - name: Validate server.json against Official MCP Registry

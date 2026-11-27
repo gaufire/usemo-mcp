@@ -1,10 +1,23 @@
 {
   "name": "usemo",
-  "version": "0.2.2",
-  "description": "Create brand-grounded videos, images, ad campaigns, social posts, articles, and PPTX decks through UseMo OAuth MCP.",
+  "version": "0.2.3",
+  "description": "Create talking-head videos, AI avatars, product photos, headshots, ad creatives, and consented face swaps through UseMo OAuth MCP.",
+  "contextFileName": "templates/AGENTS.md",
   "mcpServers": {
     "usemo": {
       "httpUrl": "https://api.usemo.com/mcp"
     }
-  }
+  },
+  "skills": [
+    "skills/usemo-brand-video",
+    "skills/usemo-image-and-collateral",
+    "skills/usemo-api-integration",
+    "skills/usemo-talking-head-video",
+    "skills/usemo-ad-creatives-batch",
+    "skills/usemo-product-photos",
+    "skills/usemo-ai-presenter-twin",
+    "skills/usemo-url-to-video",
+    "skills/usemo-corporate-headshots",
+    "skills/usemo-ugc-consented-swaps"
+  ]
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo UGC & Consented Swaps"
+  short_description: "Run consented GIF/meme face swaps (1.5-25 cr) & UGC ads (100 cr)"
+  default_prompt: "Use $usemo-ugc-consented-swaps to confirm adult likeness authorization, estimate credits, and run a consented GIF or meme face swap."

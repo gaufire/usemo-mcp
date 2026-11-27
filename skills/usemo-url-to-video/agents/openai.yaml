@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo URL to Video"
+  short_description: "Ingest a website URL into Brand Hub and render a grounded video"
+  default_prompt: "Use $usemo-url-to-video to learn my brand from our website URL, estimate video cost, and generate a brand-grounded launch video."

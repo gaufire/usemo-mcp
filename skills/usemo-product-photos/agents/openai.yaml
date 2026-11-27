@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo Product Photos"
+  short_description: "Generate quality-gated product photos (4 cr flat, $0 failed)"
+  default_prompt: "Use $usemo-product-photos to check credits, estimate cost, and generate a quality-gated studio product photo."

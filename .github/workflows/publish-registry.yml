@@ -29,7 +29,7 @@ jobs:
           assert s["remotes"] == [{"type": "streamable-http", "url": "https://api.usemo.com/mcp"}]
           assert len(s.get("packages", [])) == 1
           assert s["packages"][0]["registryType"] == "npm"
-          assert s["packages"][0]["identifier"] == "@usemo.com/sdk"
+          assert s["packages"][0]["identifier"] == "@usemo.com/mcp"
           assert s["packages"][0]["version"] == "0.1.1"
           print("Verified UseMo MCP server metadata:", s["version"])
           PY

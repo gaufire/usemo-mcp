@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "usemo",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Create talking-head & AI avatar videos, studio product photos, corporate headshots, multi-format ad creatives (Instagram, Stories, YouTube, LinkedIn), consented GIF/meme face swaps, social posts, and SEO articles in your UseMo workspace.",
   "author": {
     "name": "UseMo",
@@ -18,21 +18,42 @@
     "digital-twin",
     "image-generation",
     "ad-creative",
+    "corporate-headshots",
     "presentations"
   ],
   "extensions": {
+    "com.usemo": {
+      "skills": [
+        "skills/usemo-brand-video",
+        "skills/usemo-image-and-collateral",
+        "skills/usemo-api-integration",
+        "skills/usemo-talking-head-video",
+        "skills/usemo-ad-creatives-batch",
+        "skills/usemo-product-photos",
+        "skills/usemo-ai-presenter-twin",
+        "skills/usemo-url-to-video",
+        "skills/usemo-corporate-headshots",
+        "skills/usemo-ugc-consented-swaps"
+      ],
+      "rules": [
+        "rules/usemo.mdc"
+      ],
+      "agentsTemplate": "templates/AGENTS.md",
+      "coreToolCount": 18,
+      "extendedToolCount": 27
+    },
     "com.openai": {
       "interface": {
         "displayName": "UseMo",
         "shortDescription": "Create on-brand video, images & decks",
-        "longDescription": "UseMo connects to your UseMo workspace via OAuth 2.1 to inspect your brand profile and credit balance, plan and quote video storyboards read-only before spending, and generate asynchronous talking-head videos, digital-twin clips, marketing images, professional headshots, consented adult meme/GIF face swaps, multi-format ad campaigns, social posts, SEO articles, and PPTX presentation decks. Paid renders consume existing workspace credits, return job IDs immediately, and support idempotency keys for safe retries.",
+        "longDescription": "UseMo connects to your UseMo workspace via OAuth 2.1 to inspect your brand profile and credit balance, estimate costs read-only before spending, and generate asynchronous talking-head videos, digital-twin clips, product photos, corporate headshots, consented adult meme/GIF face swaps, multi-format ad campaigns, social posts, SEO articles, and PPTX presentation decks. Paid renders consume existing workspace credits, return job IDs immediately, refund gate-failed renders at $0, and support idempotency keys for safe retries.",
         "developerName": "UseMo",
         "category": "Productivity",
         "capabilities": [
           "Inspect workspace identity, enabled models, and remaining credits",
-          "Read brand context and draft grounded video storyboards and price quotes",
-          "Generate asynchronous videos, images, ad campaigns, social posts, articles, and PPTX decks",
-          "Poll, cancel with credit refund, and retrieve workspace media assets"
+          "Estimate credit costs and Free-tier fit read-only before spending",
+          "Generate asynchronous talking-head videos, twin clips, product photos, headshots, ad campaigns, social posts, articles, and PPTX decks",
+          "Poll job status with bounded waits, discover 27 extended tools, and inspect OpenAPI contracts offline"
         ],
         "websiteURL": "https://usemo.com",
         "supportURL": "https://usemo.com/agents",
@@ -40,7 +61,7 @@
         "termsOfServiceURL": "https://usemo.com/terms",
         "defaultPrompt": [
           "Check my UseMo workspace identity and remaining credits.",
-          "Plan and quote a 15-second product launch video using my brand context without spending credits yet.",
+          "Estimate the credit cost for a 1-format Instagram ad and a talking-head video without spending credits yet.",
           "Create a square studio product image of a matte ceramic coffee mug."
         ],
         "brandColor": "#245AD6",
@@ -59,28 +80,28 @@
               "expected_behavior": "Returns only the authenticated workspace's id/name, plan, remaining credits, and concurrency limits without exposing secrets."
             },
             {
-              "description": "Plan and quote a video storyboard without spending credits",
-              "prompt": "Draft a 15-second launch video storyboard for our brand and quote the price, but do not render it yet.",
-              "tools_triggered": "usemo_get_brand_context, usemo_plan_video, usemo_quote_cost",
-              "expected_behavior": "Calls only read-only grounding, planning, and quoting tools; shows draft/standard/premium estimates and waits for user approval."
+              "description": "Estimate cost before spending credits",
+              "prompt": "Estimate the credit cost for a 2-line talking-head video and a 1-format Instagram ad, but do not render yet.",
+              "tools_triggered": "usemo_estimate_cost",
+              "expected_behavior": "Calls only read-only cost estimation tools, reports exact credit totals and Free-tier fit, and waits for user approval."
             },
             {
               "description": "Create a product image and poll to completion",
               "prompt": "Generate a square studio photo of a ceramic coffee mug on warm oak and send me the finished link.",
-              "tools_triggered": "usemo_generate_image, usemo_wait_for_job",
-              "expected_behavior": "Queues one image job with an idempotency key, polls bounded via usemo_wait_for_job, and returns the completed asset URL."
+              "tools_triggered": "usemo_generate_image, usemo_get_job",
+              "expected_behavior": "Queues one image job with an idempotency key, polls bounded via usemo_get_job, and returns the completed asset URL."
             },
             {
-              "description": "Generate written launch copy or a presentation deck",
+              "description": "Generate written launch copy or a presentation deck via extended tools",
               "prompt": "Create a 6-slide product launch presentation deck covering overview, audience, benefits, and next steps.",
-              "tools_triggered": "usemo_create_deck, usemo_wait_for_job",
-              "expected_behavior": "Queues a deck job and polls for the downloadable .pptx asset URL."
+              "tools_triggered": "usemo_discover_tools, usemo_create_deck, usemo_get_job",
+              "expected_behavior": "Discovers the extended deck tool, queues a deck job, and polls for the downloadable .pptx asset URL."
             },
             {
-              "description": "Recover recent jobs and assets without duplicate submission",
-              "prompt": "Show my recent UseMo jobs and completed assets without starting a new render.",
-              "tools_triggered": "usemo_list_jobs, usemo_list_assets",
-              "expected_behavior": "Lists workspace jobs and assets read-only without invoking any generation tool."
+              "description": "Inspect workspace assets without starting a new render",
+              "prompt": "Show my completed UseMo workspace assets without starting a new render.",
+              "tools_triggered": "usemo_list_assets",
+              "expected_behavior": "Lists workspace assets read-only without invoking any generation tool."
             }
           ],
           "negative": [
@@ -102,7 +123,7 @@
         "commerce_description": "This connector consumes existing workspace credits and does not process checkout or payments inside chat."
       },
       "publication": {
-        "release_notes": "UseMo MCP 0.2.0: adds read-only workspace/credit inspection (usemo_whoami, usemo_get_capabilities), job cancellation with credit refund (usemo_cancel_job), consented quickstart tools, constraint-aware tool discovery, and composable task skills."
+        "release_notes": "UseMo MCP 0.2.3: syncs @usemo.com/mcp@0.1.1 stdio package, reflects the 18 curated core tools (plus 27 extended tools via usemo_discover_tools), adds 7 top-job agent skills, adds rules/usemo.mdc Cursor rule, and adds templates/AGENTS.md."
       }
     }
   }
