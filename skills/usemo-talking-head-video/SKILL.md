@@ -1,6 +1,6 @@
 ---
 name: usemo-talking-head-video
-description: Create a lip-synced talking-head or spokesperson MP4 video from spoken script lines or a brief via UseMo MCP, CLI, or REST API. Use for asynchronous founder pitches, explainers, and spokesperson clips (150 credits, $0 on gate failure); do not use for live conversational avatars, phone calls, or local-only processing.
+description: Create a lip-synced talking-head or spokesperson MP4 video from spoken script lines or a brief via UseMo MCP, CLI, or REST API. Use for asynchronous founder pitches, explainers, and spokesperson clips (150 credits per 15 seconds of speech from your own lines, 150 per video from a brief, $0 on gate failure); do not use for live conversational avatars, phone calls, or local-only processing.
 ---
 
 # UseMo Talking-Head Video (Job 1)
@@ -20,11 +20,11 @@ Canonical references:
 2. **Estimate cost before spending (read-only):**
    Call `usemo_estimate_cost` with `operation: "talking_head"` and your `lines` array (or call `usemo_talking_head` with `quote_only: true`, which invokes `POST /api/v1/video/talking-head/quote` without spending credits). For a brief-driven storyboard, call `usemo_estimate_cost` with `operation: "create_video"`.
 3. **Submit the job with an idempotency key:**
-   - **1-call chained talking head from script lines (1 to 6 lines, ~8s per line):**
+   - **1-call talking head from script lines (1 to 6 lines, at most 60 seconds of speech, rendered as one OmniHuman 2.0 take):**
      Call `usemo_talking_head` (`POST /api/v1/video/talking-head`) with:
      - `lines`: array of 1 to 6 spoken sentences
      - `face_image_url` or `face_asset_id`: presenter portrait
-     - `voice_id`: voice identifier (default `"onyx"`)
+     - `voice_id`: optional voice identifier; leave it out to get a voice matched to the face (a picked voice that does not match the face is refused before any spend)
      - `aspect_ratio`: `"16:9"`, `"9:16"`, or `"1:1"`
      - `consent_confirmed`: `true` (only after the user explicitly confirms adult likeness authorization)
      - `idempotency_key`: unique stable string (UUIDv4, honored for 24 hours)
@@ -35,8 +35,9 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Talking-head / spokesperson video:** `150` credits (~`$3.75` at Pro `$0.025`/credit). The Free plan's `150` starting credits cover exactly one video; Creator (`$29`/mo, `1,000` credits) covers six.
-- **Failed-render guarantee:** Automated identity, lip-sync, and visual quality gates inspect outputs before delivery. Any render rejected by quality gates or failed in processing costs `$0` (held credits refund automatically).
+- **Talking-head video from your own lines (`usemo_talking_head`):** `150` credits per 15 seconds of speech, rounded up (up to 15 s is `150`, up to 30 s is `300`, up to the 60-second maximum; ~`$3.75` per `150` credits at Pro `$0.025`/credit). The quote is binding: the render never charges more than the quote for the same lines, a shorter voice gets the difference back, and a voice that would need a higher bracket is refused at no charge. The Free plan's `150` starting credits cover one video of up to 15 seconds.
+- **Talking-head video from a brief (`usemo_create_video`):** `150` credits per video; Creator (`$29`/mo, `1,000` credits) covers six.
+- **Failed-render guarantee:** Automated identity, lip-sync, voice-match, and visual quality gates inspect outputs before delivery. Any render rejected by quality gates or failed in processing costs `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization
 

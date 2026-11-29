@@ -25,7 +25,7 @@ Preserve existing provider and framework choices unless the user asks to switch.
 
 ### Top-7 Job Quick Reference
 
-- **Talking-head video (`150` cr):** `usemo_talking_head` / `usemo_create_video` (`https://usemo.com/jobs/talking-head-video`)
+- **Talking-head video (`150` cr per 15 s of speech from lines; `150` cr per video from a brief):** `usemo_talking_head` / `usemo_create_video` (`https://usemo.com/jobs/talking-head-video`)
 - **Ad creatives & social posts (`40` cr/format; `160` cr 4-format pack; `2` cr social post):** `usemo_create_ads_campaign` / `usemo_create_social_post` (`https://usemo.com/jobs/ad-creatives-batch`)
 - **Product photos (`4` cr flat):** `usemo_generate_image` (`https://usemo.com/jobs/product-photos`)
 - **AI presenter / digital twin (`150` cr):** `usemo_script_to_video(twin_id)` / `usemo_render_twin` (`https://usemo.com/jobs/ai-presenter-twin`)
