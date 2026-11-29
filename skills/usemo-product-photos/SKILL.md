@@ -33,7 +33,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing & Quality Gates
 
-- **Quality-gated image (`usemo_generate_image`):** `4` credits flat per gated image (~`$0.10` at Pro `$0.025`/credit; up to `25` gated images on the Free plan's `100` starting credits).
+- **Quality-gated image (`usemo_generate_image`):** `4` credits flat per gated image (~`$0.10` at Pro `$0.025`/credit; up to `37` gated images on the Free plan's `150` starting credits).
 - **Failed-render guarantee (`$0`):** Automated quality gates evaluate realism, anatomy, and text legibility before delivery. Any render rejected by quality gates or failed in processing costs `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization

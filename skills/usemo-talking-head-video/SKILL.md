@@ -35,7 +35,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Talking-head / spokesperson video:** `150` credits (~`$3.75` at Pro `$0.025`/credit). That is more than the Free plan's `100` starting credits, so a render needs Creator (`$29`/mo, `1,000` credits) or higher.
+- **Talking-head / spokesperson video:** `150` credits (~`$3.75` at Pro `$0.025`/credit). The Free plan's `150` starting credits cover exactly one video; Creator (`$29`/mo, `1,000` credits) covers six.
 - **Failed-render guarantee:** Automated identity, lip-sync, and visual quality gates inspect outputs before delivery. Any render rejected by quality gates or failed in processing costs `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization
