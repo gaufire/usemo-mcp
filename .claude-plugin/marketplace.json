@@ -4,13 +4,13 @@
     "name": "UseMo"
   },
   "metadata": {
-    "description": "UseMo MCP connector and composable creative workflow skills for Claude Code."
+    "description": "UseMo for Claude Code: on-brand marketing video and images, with a credit quote before anything renders."
   },
   "plugins": [
     {
       "name": "usemo",
       "source": "./",
-      "description": "Plan, quote, and render brand-grounded videos, images, ad campaigns, social posts, articles, and PPTX decks.",
+      "description": "Create on-brand marketing video and images from Claude: talking-head and AI presenter videos, website-to-video, product photos, headshots, and ad creatives, quoted before anything renders.",
       "category": "productivity"
     }
   ]

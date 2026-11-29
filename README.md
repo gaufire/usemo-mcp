@@ -33,9 +33,10 @@ Run `/mcp` inside Claude Code to complete browser OAuth sign-in, or install this
 
 ```text
 /plugin marketplace add gaufire/usemo-mcp
+/plugin install usemo@usemo
 ```
 
-For **Claude.ai / Claude Desktop**, open **Customize -> Connectors -> Add custom connector**, enter `https://api.usemo.com/mcp`, and sign in via OAuth.
+For **Claude.ai / Claude Desktop**, open **Plugins -> Add -> Add custom connector** (Settings -> Connectors also works), enter `https://api.usemo.com/mcp`, and sign in via OAuth.
 
 ### 2. Cursor
 
