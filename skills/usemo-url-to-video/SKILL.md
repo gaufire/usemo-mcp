@@ -31,7 +31,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Brand-grounded video (`usemo_create_video`):** `150` credits (~`$3.75` at Pro `$0.025`/credit; more than the Free plan's `100` starting credits), plus context extraction where applicable.
+- **Brand-grounded video (`usemo_create_video`):** `150` credits (~`$3.75` at Pro `$0.025`/credit; the Free plan's `150` starting credits cover exactly one), plus context extraction where applicable.
 - **Optional follow-on collateral using the same Brand Hub:** `2` cr per social post (`usemo_create_social_post`), `4` cr per product photo (`usemo_generate_image`), or `40` cr per ad format (`usemo_create_ads_campaign`).
 - **Failed-render guarantee:** Grounding refusals (`shippable: false`) and quality-gate rejections cost `$0`.
 

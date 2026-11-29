@@ -30,7 +30,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Corporate / LinkedIn headshot (`usemo_create_profile_pic`):** `5` credits (~`$0.13` at Pro `$0.025`/credit; up to `20` headshots on the Free plan's `100` starting credits).
+- **Corporate / LinkedIn headshot (`usemo_create_profile_pic`):** `5` credits (~`$0.13` at Pro `$0.025`/credit; up to `30` headshots on the Free plan's `150` starting credits).
 - **Failed-render guarantee:** Outputs rejected by realism or identity quality gates cost `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization

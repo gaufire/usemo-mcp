@@ -30,7 +30,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Twin talking-head / presenter render:** `150` credits (~`$3.75` at Pro `$0.025`/credit). That is more than the Free plan's `100` starting credits.
+- **Twin talking-head / presenter render:** `150` credits (~`$3.75` at Pro `$0.025`/credit). Enrolling the twin uses a few credits first, so the Free plan's `150` starting credits fall just short of one twin render.
 - **Failed-render guarantee:** Outputs failing identity, lip-sync, or visual quality gates cost `$0` (held credits refund automatically).
 
 ## 3. Enrollment Authorization Verification

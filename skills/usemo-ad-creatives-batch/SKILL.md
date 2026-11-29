@@ -21,7 +21,7 @@ Canonical references:
    - For a single branded social graphic, call `usemo_estimate_cost` with `operation: "social_post"`.
 3. **Submit the job with an idempotency key:**
    - **Multi-format or single-format ad campaign:** Call `usemo_create_ads_campaign` (`POST /api/v1/collateral/ads-campaign`) with `hook`, `cta`, `visual_context`, `formats`, optional `brand_id`, and `idempotency_key`.
-     - **Free-tier path (40 credits):** pass `formats: ["instagram_square"]` (fits comfortably inside the 100 starting credits on the Free plan).
+     - **Free-tier path (40 credits):** pass `formats: ["instagram_square"]` (fits comfortably inside the 150 starting credits on the Free plan).
      - **Full 4-format pack (160 credits):** pass `formats: ["instagram_square", "stories", "youtube", "linkedin"]` (Instagram 1:1, Stories 9:16, YouTube 16:9, LinkedIn 1:1).
    - **Branded social post graphic (2 credits):** Call `usemo_create_social_post` (`POST /api/v1/collateral/social-post`) with `headline`, optional `subtext`, `cta`, `aspect_ratio`, `input_image`, `brand_id`, and `idempotency_key`.
 4. **Poll asynchronously to completion:**
