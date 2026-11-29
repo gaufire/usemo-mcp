@@ -23,7 +23,7 @@ Always follow this sequence for paid media generation:
 
 | Job | Core MCP Tool(s) | Published Credits | Guide |
 |---|---|---|---|
-| 1. Talking-head / spokesperson video | `usemo_talking_head`, `usemo_create_video` | `150` cr (`$0` on gate failure) | `https://usemo.com/jobs/talking-head-video` |
+| 1. Talking-head / spokesperson video | `usemo_talking_head`, `usemo_create_video` | `150` cr per 15 s of speech from lines; `150` cr per video from a brief (`$0` on gate failure) | `https://usemo.com/jobs/talking-head-video` |
 | 2. Multi-format ad creatives & social posts | `usemo_create_ads_campaign`, `usemo_create_social_post` | `40` cr/format (`40` cr 1-format Free path, `160` cr 4-format pack); `2` cr social post | `https://usemo.com/jobs/ad-creatives-batch` |
 | 3. Product photos & marketing visuals | `usemo_generate_image` | `4` cr flat (`$0` on gate failure) | `https://usemo.com/jobs/product-photos` |
 | 4. AI presenter / digital twin video | `usemo_script_to_video(twin_id)`, `usemo_render_twin` | `150` cr (`$0` on gate failure) | `https://usemo.com/jobs/ai-presenter-twin` |
