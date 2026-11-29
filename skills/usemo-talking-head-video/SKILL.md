@@ -1,6 +1,6 @@
 ---
 name: usemo-talking-head-video
-description: Create a lip-synced talking-head or spokesperson MP4 video from spoken script lines or a brief via UseMo MCP, CLI, or REST API. Use for asynchronous founder pitches, explainers, and spokesperson clips (100 credits, $0 on gate failure); do not use for live conversational avatars, phone calls, or local-only processing.
+description: Create a lip-synced talking-head or spokesperson MP4 video from spoken script lines or a brief via UseMo MCP, CLI, or REST API. Use for asynchronous founder pitches, explainers, and spokesperson clips (150 credits, $0 on gate failure); do not use for live conversational avatars, phone calls, or local-only processing.
 ---
 
 # UseMo Talking-Head Video (Job 1)
@@ -35,7 +35,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Talking-head / spokesperson video:** `100` credits (~`$2.50` at Pro `$0.025`/credit; covered by the Free plan's `100` starting credits, no card required).
+- **Talking-head / spokesperson video:** `150` credits (~`$3.75` at Pro `$0.025`/credit). That is more than the Free plan's `100` starting credits, so a render needs Creator (`$29`/mo, `1,000` credits) or higher.
 - **Failed-render guarantee:** Automated identity, lip-sync, and visual quality gates inspect outputs before delivery. Any render rejected by quality gates or failed in processing costs `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization

@@ -17,7 +17,7 @@ Canonical references:
 1. **Inspect workspace and credits (read-only):**
    Call `usemo_whoami` (`GET /api/v1/whoami`) to verify workspace identity, plan, and `credits_remaining`.
 2. **Estimate cost before spending (read-only):**
-   Call `usemo_estimate_cost` with `operation: "learn_context"` (context extraction) and `operation: "create_video"` (100 credits for the video render). If branching into ad creatives after learning context, estimate `operation: "ads_campaign"` (`40` cr/format) or `operation: "social_post"` (`2` cr).
+   Call `usemo_estimate_cost` with `operation: "learn_context"` (context extraction) and `operation: "create_video"` (150 credits for the video render). If branching into ad creatives after learning context, estimate `operation: "ads_campaign"` (`40` cr/format) or `operation: "social_post"` (`2` cr).
 3. **Ingest the website URL into Brand Hub:**
    Call `usemo_learn_context` (`POST /api/v1/context/sources/website`) with `url` (public `https://` URL) and a unique `idempotency_key`.
 4. **Wait for website context extraction to complete:**
@@ -31,7 +31,7 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Brand-grounded video (`usemo_create_video`):** `100` credits (~`$2.50` at Pro `$0.025`/credit; covered by Free `100` starting credits), plus context extraction where applicable.
+- **Brand-grounded video (`usemo_create_video`):** `150` credits (~`$3.75` at Pro `$0.025`/credit; more than the Free plan's `100` starting credits), plus context extraction where applicable.
 - **Optional follow-on collateral using the same Brand Hub:** `2` cr per social post (`usemo_create_social_post`), `4` cr per product photo (`usemo_generate_image`), or `40` cr per ad format (`usemo_create_ads_campaign`).
 - **Failed-render guarantee:** Grounding refusals (`shippable: false`) and quality-gate rejections cost `$0`.
 
