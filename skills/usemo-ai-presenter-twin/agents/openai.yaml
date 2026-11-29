@@ -1,4 +1,4 @@
 interface:
   display_name: "UseMo AI Presenter & Twin"
-  short_description: "Render enrolled digital-twin videos with verified consent (100 cr)"
+  short_description: "Render enrolled digital-twin videos with verified consent (150 cr)"
   default_prompt: "Use $usemo-ai-presenter-twin to verify workspace credits and enrolled twins, estimate cost, and render a lip-synced twin presenter video."

@@ -25,11 +25,11 @@ Preserve existing provider and framework choices unless the user asks to switch.
 
 ### Top-7 Job Quick Reference
 
-- **Talking-head video (`100` cr):** `usemo_talking_head` / `usemo_create_video` (`https://usemo.com/jobs/talking-head-video`)
+- **Talking-head video (`150` cr):** `usemo_talking_head` / `usemo_create_video` (`https://usemo.com/jobs/talking-head-video`)
 - **Ad creatives & social posts (`40` cr/format; `160` cr 4-format pack; `2` cr social post):** `usemo_create_ads_campaign` / `usemo_create_social_post` (`https://usemo.com/jobs/ad-creatives-batch`)
 - **Product photos (`4` cr flat):** `usemo_generate_image` (`https://usemo.com/jobs/product-photos`)
-- **AI presenter / digital twin (`100` cr):** `usemo_script_to_video(twin_id)` / `usemo_render_twin` (`https://usemo.com/jobs/ai-presenter-twin`)
-- **Website URL to video (`100` cr video):** `usemo_learn_context` -> `usemo_create_video` (`https://usemo.com/jobs/url-to-video`)
+- **AI presenter / digital twin (`150` cr):** `usemo_script_to_video(twin_id)` / `usemo_render_twin` (`https://usemo.com/jobs/ai-presenter-twin`)
+- **Website URL to video (`150` cr video):** `usemo_learn_context` -> `usemo_create_video` (`https://usemo.com/jobs/url-to-video`)
 - **Corporate headshots (`5` cr):** `usemo_create_profile_pic` (`https://usemo.com/jobs/corporate-headshots`)
 - **UGC ads & consented swaps (`25` cr GIF swap, `1.5` cr meme swap):** `usemo_gif_face_swap` / `usemo_meme_face_swap` (`https://usemo.com/jobs/ugc-consented-swaps`)
 

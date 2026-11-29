@@ -23,13 +23,13 @@ Always follow this sequence for paid media generation:
 
 | Job | Core MCP Tool(s) | Published Credits | Guide |
 |---|---|---|---|
-| 1. Talking-head / spokesperson video | `usemo_talking_head`, `usemo_create_video` | `100` cr (`$0` on gate failure) | `https://usemo.com/jobs/talking-head-video` |
+| 1. Talking-head / spokesperson video | `usemo_talking_head`, `usemo_create_video` | `150` cr (`$0` on gate failure) | `https://usemo.com/jobs/talking-head-video` |
 | 2. Multi-format ad creatives & social posts | `usemo_create_ads_campaign`, `usemo_create_social_post` | `40` cr/format (`40` cr 1-format Free path, `160` cr 4-format pack); `2` cr social post | `https://usemo.com/jobs/ad-creatives-batch` |
 | 3. Product photos & marketing visuals | `usemo_generate_image` | `4` cr flat (`$0` on gate failure) | `https://usemo.com/jobs/product-photos` |
-| 4. AI presenter / digital twin video | `usemo_script_to_video(twin_id)`, `usemo_render_twin` | `100` cr (`$0` on gate failure) | `https://usemo.com/jobs/ai-presenter-twin` |
-| 5. Website / URL to brand-grounded video | `usemo_learn_context` -> `usemo_create_video` | Context + `100` cr video | `https://usemo.com/jobs/url-to-video` |
+| 4. AI presenter / digital twin video | `usemo_script_to_video(twin_id)`, `usemo_render_twin` | `150` cr (`$0` on gate failure) | `https://usemo.com/jobs/ai-presenter-twin` |
+| 5. Website / URL to brand-grounded video | `usemo_learn_context` -> `usemo_create_video` | Context + `150` cr video | `https://usemo.com/jobs/url-to-video` |
 | 6. Corporate & LinkedIn headshots | `usemo_create_profile_pic` | `5` cr (`$0` on gate failure) | `https://usemo.com/jobs/corporate-headshots` |
-| 7. UGC ads & consented GIF/meme swaps | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `usemo_create_video` | `25` cr GIF swap, `1.5` cr meme swap, `100` cr UGC video | `https://usemo.com/jobs/ugc-consented-swaps` |
+| 7. UGC ads & consented GIF/meme swaps | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `usemo_create_video` | `25` cr GIF swap, `1.5` cr meme swap, `150` cr UGC video | `https://usemo.com/jobs/ugc-consented-swaps` |
 
 ## 3. Identity, Voice & Likeness Authorization
 

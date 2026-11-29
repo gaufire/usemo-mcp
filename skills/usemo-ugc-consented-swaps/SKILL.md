@@ -1,6 +1,6 @@
 ---
 name: usemo-ugc-consented-swaps
-description: Generate consented reaction GIF face swaps (25 credits), brand-voiced meme face swaps (1.5 credits), and vertical UGC ads (100 credits) via UseMo MCP, CLI, or REST API. Requires explicit consent_confirmed=true for adult non-NSFW media; missing or out-of-policy authorization returns HTTP 422 before spend.
+description: Generate consented reaction GIF face swaps (25 credits), brand-voiced meme face swaps (1.5 credits), and vertical UGC ads (150 credits) via UseMo MCP, CLI, or REST API. Requires explicit consent_confirmed=true for adult non-NSFW media; missing or out-of-policy authorization returns HTTP 422 before spend.
 ---
 
 # UseMo UGC Ads & Consented Face Swaps (Job 7)
@@ -20,13 +20,13 @@ Canonical references:
 2. **Confirm explicit adult likeness authorization before calling any swap tool:**
    Verify with the user that the depicted person is a consenting adult who has granted permission for this swap, and that both source face and target media are non-NSFW. Never set `consent_confirmed: true` without explicit confirmation from the user.
 3. **Estimate cost before spending (read-only):**
-   Call `usemo_estimate_cost` with `operation: "gif_face_swap"` (`25` cr), `operation: "meme_face_swap"` (`1.5` cr), or `operation: "create_video"` (`100` cr for a vertical UGC ad).
+   Call `usemo_estimate_cost` with `operation: "gif_face_swap"` (`25` cr), `operation: "meme_face_swap"` (`1.5` cr), or `operation: "create_video"` (`150` cr for a vertical UGC ad).
 4. **Submit the job with an idempotency key:**
    - **Reaction GIF face swap (`25` credits, outputs MP4):**
      Call `usemo_gif_face_swap` (`POST /api/v1/video/gif-face-swap`) with `gif_url`, `source_face_url`, `consent_confirmed: true`, and `idempotency_key`.
    - **Meme face swap (`1.5` credits, outputs image):**
      Call `usemo_meme_face_swap` (`POST /api/v1/image/meme-face-swap`) with `source_face_url`, `meme_template_url`, `consent_confirmed: true`, optional `caption` / `meme_name` / `brand_id`, and `idempotency_key`.
-   - **Creator-style UGC video ad (`100` credits, outputs MP4):**
+   - **Creator-style UGC video ad (`150` credits, outputs MP4):**
      Call `usemo_create_video` (`POST /api/v1/video/create`) with a UGC brief specifying product, hook, and 9:16 framing, plus `idempotency_key`.
 5. **Poll asynchronously to completion:**
    Call `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with `job_id` and bounded `wait_sec` (e.g. `wait_sec: 60`, `poll_interval_sec: 5`). Record `asset_id` and output URL on completion.
@@ -35,7 +35,7 @@ Canonical references:
 
 - **Meme face swap (`usemo_meme_face_swap`):** `1.5` credits.
 - **GIF face swap (`usemo_gif_face_swap`):** `25` credits (~`$0.63` at Pro `$0.025`/credit; up to `4` GIF swaps on Free `100` starting credits).
-- **UGC creator video (`usemo_create_video`):** `100` credits (~`$2.50` at Pro `$0.025`/credit).
+- **UGC creator video (`usemo_create_video`):** `150` credits (~`$3.75` at Pro `$0.025`/credit).
 - **Failed-render guarantee:** Pre-generation HTTP `422` refusals and quality-gate rejections cost `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization Policy
