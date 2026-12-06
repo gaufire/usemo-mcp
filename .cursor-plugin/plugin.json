@@ -1,7 +1,7 @@
 {
   "name": "usemo",
-  "version": "0.2.3",
-  "description": "Create talking-head & AI avatar videos, studio product photos, corporate headshots, Instagram/YouTube/LinkedIn ad creatives, consented GIF/meme face swaps, social posts, and SEO articles with UseMo MCP, Cursor rule, and task skills.",
+  "version": "0.2.4",
+  "description": "Create talking-head & AI avatar videos, bulk personalized sales pitch batches, studio product photos, corporate headshots, multi-format ad creatives, consented GIF/meme face swaps, social posts, and SEO articles with UseMo MCP, Cursor rule, and task skills.",
   "author": { "name": "UseMo", "email": "support@usemo.com" },
   "homepage": "https://usemo.com/agents",
   "repository": "https://github.com/gaufire/usemo-mcp",
@@ -34,6 +34,7 @@
     "skills/usemo-ai-presenter-twin",
     "skills/usemo-url-to-video",
     "skills/usemo-corporate-headshots",
-    "skills/usemo-ugc-consented-swaps"
+    "skills/usemo-ugc-consented-swaps",
+    "skills/usemo-outreach-campaigns"
   ]
 }

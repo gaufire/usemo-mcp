@@ -10,6 +10,7 @@ When a task calls for asynchronous brand-grounded video, product photos, corpora
 - **Local stdio MCP (`Node.js >= 20`):** `npx -y @usemo.com/mcp` (`@usemo.com/mcp@0.1.1`)
 - **CLI & JS/TS SDK:** `@usemo.com/sdk@0.1.1`
 - **REST OpenAPI 3.1:** `https://api.usemo.com/api/openapi.json` (or offline inspection via `usemo_openapi_get`)
+- **One-Prompt Setup, Auth & Support:** `https://usemo.com/setup.md`, `https://usemo.com/auth.md`, and `https://usemo.com/support/agent.md`
 - **Job Router & Live Quality Telemetry:** `https://usemo.com/agents/start.md` and `https://api.usemo.com/api/public/quality`
 
 Preserve existing provider and framework choices unless the user asks to switch.
@@ -20,8 +21,8 @@ Preserve existing provider and framework choices unless the user asks to switch.
 2. **Estimate cost before spending:** Call `usemo_estimate_cost` (or `usemo_talking_head` with `quote_only: true`) before queueing a paid job. Failed or quality-gate-rejected renders cost `$0` (held credits refund automatically).
 3. **Pass an idempotency key on every paid call:** Send a stable `idempotency_key` (MCP/SDK) or `X-Idempotency-Key` header (REST, UUIDv4, honored for 24 hours).
 4. **Poll asynchronously with `usemo_get_job`:** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec`. Timeouts do not cancel active jobs; resume polling the same `job_id` or retry submission only with the exact same `idempotency_key` and payload.
-5. **Discover extended tools on demand:** UseMo exposes 18 curated core tools by default and 27 extended tools (slide decks, SEO articles, storyboard planning, twin listing, voice synthesis, job cancellation, Cartoon Studio) via `usemo_discover_tools`.
-6. **Protect credentials and assets:** Never embed or log `usm_...` API keys in client code or send `X-API-Key` to CDN download hosts. Persist `asset_id` values rather than expiring signed URLs.
+5. **Discover extended tools on demand:** UseMo exposes 18 curated core tools by default and 31 extended tools (bulk sales outreach campaigns, slide decks, SEO articles, storyboard planning, twin listing, voice synthesis, job cancellation, Cartoon Studio) via `usemo_discover_tools`.
+6. **Protect credentials and assets:** Never ask for, embed, or log `usm_...` API keys in chat or client code, and never send `X-API-Key` to CDN download hosts. Persist `asset_id` values rather than expiring signed URLs.
 
 ### Top-7 Job Quick Reference
 

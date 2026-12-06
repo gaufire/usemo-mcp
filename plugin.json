@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "usemo",
-  "version": "0.2.3",
-  "description": "Create talking-head & AI avatar videos, studio product photos, corporate headshots, multi-format ad creatives (Instagram, Stories, YouTube, LinkedIn), consented GIF/meme face swaps, social posts, and SEO articles in your UseMo workspace.",
+  "version": "0.2.4",
+  "description": "Create talking-head & AI avatar videos, bulk personalized sales pitch batches, studio product photos, corporate headshots, multi-format ad creatives (Instagram, Stories, YouTube, LinkedIn), consented GIF/meme face swaps, social posts, and SEO articles in your UseMo workspace.",
   "author": {
     "name": "UseMo",
     "url": "https://usemo.com"
@@ -33,14 +33,15 @@
         "skills/usemo-ai-presenter-twin",
         "skills/usemo-url-to-video",
         "skills/usemo-corporate-headshots",
-        "skills/usemo-ugc-consented-swaps"
+        "skills/usemo-ugc-consented-swaps",
+        "skills/usemo-outreach-campaigns"
       ],
       "rules": [
         "rules/usemo.mdc"
       ],
       "agentsTemplate": "templates/AGENTS.md",
       "coreToolCount": 18,
-      "extendedToolCount": 27
+      "extendedToolCount": 31
     },
     "com.openai": {
       "interface": {
@@ -53,7 +54,7 @@
           "Inspect workspace identity, enabled models, and remaining credits",
           "Estimate credit costs and Free-tier fit read-only before spending",
           "Generate asynchronous talking-head videos, twin clips, product photos, headshots, ad campaigns, social posts, articles, and PPTX decks",
-          "Poll job status with bounded waits, discover 27 extended tools, and inspect OpenAPI contracts offline"
+          "Poll job status with bounded waits, discover 31 extended tools, and inspect OpenAPI contracts offline"
         ],
         "websiteURL": "https://usemo.com",
         "supportURL": "https://usemo.com/agents",
@@ -123,7 +124,7 @@
         "commerce_description": "This connector consumes existing workspace credits and does not process checkout or payments inside chat."
       },
       "publication": {
-        "release_notes": "UseMo MCP 0.2.3: syncs @usemo.com/mcp@0.1.1 stdio package, reflects the 18 curated core tools (plus 27 extended tools via usemo_discover_tools), adds 7 top-job agent skills, adds rules/usemo.mdc Cursor rule, and adds templates/AGENTS.md."
+        "release_notes": "UseMo MCP 0.2.4: adds usemo-outreach-campaigns skill for bulk personalized sales pitch batches (5 cr pill / 25 cr spoken splice), updates live MCP tool count to 18 core + 31 extended (49 total), and links Resend/Zapmail-grade discovery catalogs (ai-catalog.json, agent-skills/index.json, /setup.md, /auth.md, /support/agent.md)."
       }
     }
   }

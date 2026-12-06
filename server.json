@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gaufire/usemo-mcp",
   "title": "UseMo",
-  "description": "Create talking-head videos, AI avatars, product photos, headshots, ad creatives, and face swaps.",
-  "version": "0.2.3",
+  "description": "Create talking-head videos, sales pitch batches, AI avatars, product photos, headshots, and ads.",
+  "version": "0.2.4",
   "websiteUrl": "https://usemo.com/agents",
   "repository": {
     "url": "https://github.com/gaufire/usemo-mcp",

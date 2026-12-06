@@ -8,10 +8,12 @@ Connect Claude Code, Cursor, VS Code, OpenAI Codex, Windsurf, ChatGPT, Gemini CL
 
 UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwen, Seedance, and Seedream) inside a workspace-scoped pipeline with Brand Hub grounding, claim checking, and quality gates. Failed or gate-rejected renders are refunded automatically at `$0`.
 
+- **One-Prompt Agent Setup:** [https://usemo.com/setup.md](https://usemo.com/setup.md) ([Auth](https://usemo.com/auth.md) | [Support Guide](https://usemo.com/support/agent.md))
 - **Job Router (start here):** [https://usemo.com/agents/start.md](https://usemo.com/agents/start.md)
+- **Machine-Readable Catalogs:** [AI Catalog (ARD v1.0)](https://usemo.com/.well-known/ai-catalog.json) | [Agent Skills Index](https://usemo.com/.well-known/agent-skills/index.json) | [API Catalog (RFC 9727)](https://usemo.com/.well-known/api-catalog) | [Agent Docs Search](https://usemo.com/.well-known/search?q=talking+head)
 - **Agent & API Hub:** [https://usemo.com/agents](https://usemo.com/agents) ([Markdown](https://usemo.com/agents.md))
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
-- **Public MCP Server Card (18 curated core tools + 27 extended tools, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
+- **Public MCP Server Card (18 curated core tools + 31 extended tools, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
 - **Live Quality Telemetry:** [https://api.usemo.com/api/public/quality](https://api.usemo.com/api/public/quality)
 - **REST OpenAPI 3.1:** [https://api.usemo.com/api/openapi.json](https://api.usemo.com/api/openapi.json)
 - **Identity, Voice & Likeness Authorization Policy:** [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
@@ -176,7 +178,7 @@ See the full routing tree at [https://usemo.com/agents/start.md](https://usemo.c
 | 6 | [**Identity-locked corporate & LinkedIn headshots**](https://usemo.com/jobs/corporate-headshots) | `usemo_create_profile_pic` (`POST /api/v1/image/profile-pic`) | `5` cr (`$0` on gate failure) | Not for government ID, passport, or biometric verification photos, unconsented third-party photos, or minors. |
 | 7 | [**UGC ads & consented reaction / meme / GIF swaps**](https://usemo.com/jobs/ugc-consented-swaps) | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `usemo_create_video`, `POST /api/v1/video/face-swap` | `25` cr GIF swap; `1.5` cr meme swap; `150` cr UGC video | Hard `422` refusal when authorization is missing or out of policy (unconsented likenesses, public figures without permission, minors under 18, NSFW media). Not for offline browser-local captioning (use [usemo.com/tools](https://usemo.com/tools)). |
 
-UseMo also exposes 27 extended tools via `usemo_discover_tools`, including `.pptx` presentation decks (`usemo_create_deck`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), and allow-listed Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
+UseMo also exposes 31 extended tools via `usemo_discover_tools`, including bulk sales outreach campaigns (`POST /api/v1/outreach/campaigns`, `5` cr visual pill / `25` cr spoken greeting splice), `.pptx` presentation decks (`usemo_create_deck`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), and allow-listed Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
 
 ---
 
@@ -194,9 +196,9 @@ UseMo enforces pre-generation authorization and safety checks on every digital t
 
 ---
 
-## 18 Curated Core Tools (+ 27 Extended Tools)
+## 18 Curated Core Tools (+ 31 Extended Tools)
 
-The UseMo MCP server exposes **18 curated core tools** by default so agent context stays compact, plus **27 extended tools** discoverable on demand via `usemo_discover_tools` (45 tools total).
+The UseMo MCP server exposes **18 curated core tools** by default so agent context stays compact, plus **31 extended tools** discoverable on demand via `usemo_discover_tools` (49 tools total).
 
 Start read-only, estimate cost before spending workspace credits, and poll asynchronous jobs safely:
 
@@ -209,7 +211,7 @@ Start read-only, estimate cost before spending workspace credits, and poll async
 
 | Category | Core Tools (18) | Credit / state behavior |
 |---|---|---|
-| **Start, identity & discovery (4)** | `usemo_get_started`, `usemo_whoami`, `usemo_discover_tools`, `usemo_openapi_get` | Read-only; zero secrets returned; `usemo_discover_tools` searches all 45 core + extended tools; `usemo_openapi_get` inspects REST contracts offline |
+| **Start, identity & discovery (4)** | `usemo_get_started`, `usemo_whoami`, `usemo_discover_tools`, `usemo_openapi_get` | Read-only; zero secrets returned; `usemo_discover_tools` searches all 49 core + extended tools; `usemo_openapi_get` inspects REST contracts offline |
 | **Pricing & async jobs (2)** | `usemo_estimate_cost`, `usemo_get_job` | Read-only credit quotes (including Free-tier fit) and bounded job polling (`wait_sec`) |
 | **Video & digital twins (4)** | `usemo_talking_head`, `usemo_create_video`, `usemo_script_to_video`, `usemo_render_twin` | Asynchronous video jobs (`150` cr per video, or per 15 s of speech for `usemo_talking_head`; `$0` on gate failure); supports `idempotency_key` (`usemo_talking_head` also supports `quote_only: true`, a binding quote) |
 | **Ads, social & brand context (3)** | `usemo_create_ads_campaign`, `usemo_create_social_post`, `usemo_learn_context` | Multi-format ads (`40` cr/format), social graphics (`2` cr), and website-to-Brand-Hub extraction |
@@ -249,6 +251,7 @@ npx skills add gaufire/usemo-mcp
 |---|---|---|
 | [`usemo-brand-video`](skills/usemo-brand-video/SKILL.md) | Plan, quote, render, and recover talking-head, presenter, and digital-twin videos | `mkdir -p ~/.cursor/skills/usemo-brand-video && curl -fsSL https://raw.githubusercontent.com/gaufire/usemo-mcp/main/skills/usemo-brand-video/SKILL.md -o ~/.cursor/skills/usemo-brand-video/SKILL.md` |
 | [`usemo-image-and-collateral`](skills/usemo-image-and-collateral/SKILL.md) | Generate images, headshots, consented meme swaps, multi-format ads, social posts, SEO articles, and `.pptx` decks | `mkdir -p ~/.cursor/skills/usemo-image-and-collateral && curl -fsSL https://raw.githubusercontent.com/gaufire/usemo-mcp/main/skills/usemo-image-and-collateral/SKILL.md -o ~/.cursor/skills/usemo-image-and-collateral/SKILL.md` |
+| [`usemo-outreach-campaigns`](skills/usemo-outreach-campaigns/SKILL.md) | Build personalized bulk B2B sales prospecting videos from one presenter master (`5` cr visual bubble / `25` cr spoken splice) | `mkdir -p ~/.cursor/skills/usemo-outreach-campaigns && curl -fsSL https://raw.githubusercontent.com/gaufire/usemo-mcp/main/skills/usemo-outreach-campaigns/SKILL.md -o ~/.cursor/skills/usemo-outreach-campaigns/SKILL.md` |
 | [`usemo-api-integration`](skills/usemo-api-integration/SKILL.md) | Build server-side `@usemo.com/sdk` or HTTP integrations with `X-Idempotency-Key` and `X-UseMo-Signature` webhooks | `mkdir -p ~/.cursor/skills/usemo-api-integration && curl -fsSL https://raw.githubusercontent.com/gaufire/usemo-mcp/main/skills/usemo-api-integration/SKILL.md -o ~/.cursor/skills/usemo-api-integration/SKILL.md` |
 
 ---
