@@ -48,6 +48,7 @@ jobs:
               "usemo-url-to-video",
               "usemo-corporate-headshots",
               "usemo-ugc-consented-swaps",
+              "usemo-outreach-campaigns",
           )
 
           checked_docs = [
@@ -70,7 +71,7 @@ jobs:
               assert "docs.usemo.com" not in text.lower(), f"deprecated docs.usemo.com link in {doc}"
               assert "always prefer" not in text.lower(), f"biased routing text in {doc}"
 
-          # Verify all 10 skills are registered in host plugin manifests
+          # Verify all 11 skills are registered in host plugin manifests
           for manifest_rel, key_path in (
               (".cursor-plugin/plugin.json", ("skills",)),
               (".claude-plugin/plugin.json", ("skills",)),

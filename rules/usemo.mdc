@@ -17,7 +17,7 @@ Always follow this sequence for paid media generation:
 4. **Poll asynchronously (`usemo_get_job`):** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec` until `status` is `completed`, `failed`, or `cancelled`.
    - Polling timeouts do **not** cancel active jobs; call `usemo_get_job` again instead of resubmitting.
    - Persist `asset_id` values; signed CDN URLs expire and can be refreshed via asset lookup without re-rendering. Never send `X-API-Key` to CDN URLs.
-   - Use `usemo_discover_tools` to search the 27 extended tools (slide decks, SEO articles, storyboard planning, job cancellation, twin management, Cartoon Studio) and `usemo_openapi_get` to inspect REST schemas offline.
+   - Use `usemo_discover_tools` to search the 31 extended tools (outreach campaigns, slide decks, SEO articles, storyboard planning, job cancellation, twin management, Cartoon Studio) and `usemo_openapi_get` to inspect REST schemas offline.
 
 ## 2. Top-7 Job Router
 
@@ -36,7 +36,7 @@ Always follow this sequence for paid media generation:
 - **Ad-hoc face swaps and real-person portraits:** Require explicit user confirmation (`consent_confirmed: true`) for adult non-NSFW media. Never pass `consent_confirmed: true` without explicit confirmation from the user.
 - **Digital twins and voice cloning:** Require verified enrollment authorization (`TwinConsent`) on file in the workspace. Request-level booleans never bypass enrollment verification.
 - **HTTP `422` refusals:** Missing authorization, out-of-policy likenesses (unconsented third parties, public figures without documented permission, minors under 18, NSFW/intimate media), or failed ad claim checks return HTTP `422` before GPU spend. Never retry an HTTP `422` refusal unchanged.
-- **Secret hygiene:** Never commit, log, or embed `usm_...` API keys in browser code.
+- **Secret hygiene:** Never commit, log, embed, or ask the user to paste `usm_...` API keys in chat or browser code; if pasted in chat, instruct the user to revoke it at `https://app.usemo.com/settings`.
 
 ## 4. When NOT to use UseMo
 

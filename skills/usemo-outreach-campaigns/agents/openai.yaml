@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo Bulk Sales Outreach Video"
+  short_description: "Quote and render personalized sales prospect videos in bulk (5 cr pill / 25 cr spoken splice)"
+  default_prompt: "Use $usemo-outreach-campaigns to inspect my workspace credits, quote a personalized Loom-bubble sales outreach campaign for my prospect list, and launch the batch with an idempotency key after confirmation."
