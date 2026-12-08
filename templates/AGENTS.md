@@ -8,7 +8,7 @@ When a task calls for asynchronous brand-grounded video, product photos, corpora
 
 - **Hosted MCP (Streamable HTTP + OAuth 2.1):** `https://api.usemo.com/mcp`
 - **Local stdio MCP (`Node.js >= 20`):** `npx -y @usemo.com/mcp` (`@usemo.com/mcp@0.1.1`)
-- **CLI & JS/TS SDK:** `@usemo.com/sdk@0.1.1`
+- **CLI & JS/TS SDK:** `@usemo.com/sdk@0.1.2`
 - **REST OpenAPI 3.1:** `https://api.usemo.com/api/openapi.json` (or offline inspection via `usemo_openapi_get`)
 - **One-Prompt Setup, Auth & Support:** `https://usemo.com/setup.md`, `https://usemo.com/auth.md`, and `https://usemo.com/support/agent.md`
 - **Job Router & Live Quality Telemetry:** `https://usemo.com/agents/start.md` and `https://api.usemo.com/api/public/quality`
