@@ -4,7 +4,7 @@
 
 [![UseMo MCP server](https://glama.ai/mcp/servers/gaufire/usemo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/gaufire/usemo-mcp)
 
-Connect Claude Code, Cursor, VS Code, OpenAI Codex, Windsurf, ChatGPT, Gemini CLI, Grok Build, and Claude to your UseMo workspace via OAuth 2.1 Streamable HTTP (`https://api.usemo.com/mcp`), the local stdio MCP server (`npx -y @usemo.com/mcp`, `Node.js >= 20`), or the [`@usemo.com/sdk@0.1.1`](https://www.npmjs.com/package/@usemo.com/sdk) CLI and JS/TS SDK.
+Connect Claude Code, Cursor, VS Code, OpenAI Codex, Windsurf, ChatGPT, Gemini CLI, Grok Build, and Claude to your UseMo workspace via OAuth 2.1 Streamable HTTP (`https://api.usemo.com/mcp`), the local stdio MCP server (`npx -y @usemo.com/mcp`, `Node.js >= 20`), or the [`@usemo.com/sdk@0.1.2`](https://www.npmjs.com/package/@usemo.com/sdk) CLI and JS/TS SDK.
 
 UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwen, Seedance, and Seedream) inside a workspace-scoped pipeline with Brand Hub grounding, claim checking, and quality gates. Failed or gate-rejected renders are refunded automatically at `$0`.
 
@@ -17,7 +17,7 @@ UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwe
 - **Live Quality Telemetry:** [https://api.usemo.com/api/public/quality](https://api.usemo.com/api/public/quality)
 - **REST OpenAPI 3.1:** [https://api.usemo.com/api/openapi.json](https://api.usemo.com/api/openapi.json)
 - **Identity, Voice & Likeness Authorization Policy:** [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
-- **npm Packages:** [`@usemo.com/mcp@0.1.1`](https://www.npmjs.com/package/@usemo.com/mcp) (stdio MCP server) | [`@usemo.com/sdk@0.1.1`](https://www.npmjs.com/package/@usemo.com/sdk) (SDK & CLI)
+- **npm Packages:** [`@usemo.com/mcp@0.1.1`](https://www.npmjs.com/package/@usemo.com/mcp) (stdio MCP server) | [`@usemo.com/sdk@0.1.2`](https://www.npmjs.com/package/@usemo.com/sdk) (SDK & CLI)
 
 ---
 
@@ -154,10 +154,10 @@ Configure stdio MCP ([`configs/stdio.json`](configs/stdio.json)):
 }
 ```
 
-- **CLI & JS/TS SDK (`@usemo.com/sdk@0.1.1`, `Node.js >= 20`):**
+- **CLI & JS/TS SDK (`@usemo.com/sdk@0.1.2`, `Node.js >= 20`):**
 
 ```bash
-npm install -g @usemo.com/sdk@0.1.1
+npm install -g @usemo.com/sdk@0.1.2
 printf '%s\n' "$USEMO_API_KEY" | usemo login --key-stdin --profile work
 usemo whoami --profile work --json
 ```
