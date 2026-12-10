@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Video Storyboard"
+  short_description: "Plan multi-shot video storyboards with 0 cr proof & 120 cr draft"
+  default_prompt: "Use $ai-video-storyboard to ground in our brand, plan a shot-by-shot video storyboard, quote credits, and render a draft."

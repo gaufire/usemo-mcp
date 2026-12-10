@@ -1,0 +1,49 @@
+{
+  "name": "usemo",
+  "displayName": "UseMo Creative Studio",
+  "version": "0.2.5",
+  "description": "Create talking-head and AI avatar videos, multi-shot storyboards, studio product photography, corporate headshots, multi-format ad creative packs, and consented face swaps via UseMo MCP (2026-07-28 + SEP-1865 MCP Apps).",
+  "author": {
+    "name": "UseMo",
+    "url": "https://usemo.com"
+  },
+  "homepage": "https://usemo.com/agents",
+  "repository": "https://github.com/gaufire/usemo-mcp",
+  "license": "MIT",
+  "logo": "assets/usemo-logo.png",
+  "mcpServers": {
+    "usemo": {
+      "type": "http",
+      "url": "https://api.usemo.com/mcp"
+    }
+  },
+  "focusedMcpServers": {
+    "usemo-brand": "https://api.usemo.com/mcp/brand",
+    "usemo-video": "https://api.usemo.com/mcp/video",
+    "usemo-studio": "https://api.usemo.com/mcp/studio",
+    "usemo-collateral": "https://api.usemo.com/mcp/collateral"
+  },
+  "mcpApps": [
+    "ui://usemo/asset-gallery",
+    "ui://usemo/brand-kit-picker",
+    "ui://usemo/storyboard-director",
+    "ui://usemo/batch-grid"
+  ],
+  "skills": [
+    "skills/on-brand-ad-creative",
+    "skills/ecommerce-product-photography",
+    "skills/ai-video-storyboard",
+    "skills/brand-lora-assets",
+    "skills/usemo-brand-video",
+    "skills/usemo-image-and-collateral",
+    "skills/usemo-api-integration",
+    "skills/usemo-talking-head-video",
+    "skills/usemo-ad-creatives-batch",
+    "skills/usemo-product-photos",
+    "skills/usemo-ai-presenter-twin",
+    "skills/usemo-url-to-video",
+    "skills/usemo-corporate-headshots",
+    "skills/usemo-ugc-consented-swaps",
+    "skills/usemo-outreach-campaigns"
+  ]
+}

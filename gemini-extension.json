@@ -1,7 +1,7 @@
 {
   "name": "usemo",
-  "version": "0.2.4",
-  "description": "Create talking-head videos, bulk sales pitch batches, AI avatars, product photos, headshots, ad creatives, and consented face swaps through UseMo OAuth MCP.",
+  "version": "0.2.5",
+  "description": "Create talking-head videos, bulk sales pitch batches, AI avatars, product photos, headshots, ad creatives, and consented face swaps through UseMo OAuth MCP (2026-07-28 + SEP-1865 MCP Apps).",
   "contextFileName": "templates/AGENTS.md",
   "mcpServers": {
     "usemo": {
@@ -9,6 +9,10 @@
     }
   },
   "skills": [
+    "skills/on-brand-ad-creative",
+    "skills/ecommerce-product-photography",
+    "skills/ai-video-storyboard",
+    "skills/brand-lora-assets",
     "skills/usemo-brand-video",
     "skills/usemo-image-and-collateral",
     "skills/usemo-api-integration",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brand LoRA & Brand Kit Assets"
+  short_description: "Pin Brand Kits, style rules & consented twins across recurring renders"
+  default_prompt: "Use $brand-lora-assets to inspect our saved Brand Kits and registered twins, pin the active brand_kit_id, and generate on-brand assets."

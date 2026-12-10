@@ -1,0 +1,4 @@
+interface:
+  display_name: "On-Brand Ad Creative"
+  short_description: "Generate Brand-Kit-grounded 1-to-4 format paid social ad packs"
+  default_prompt: "Use $on-brand-ad-creative to inspect my Brand Kit and credit balance, quote the credit cost, and generate on-brand paid social ad creatives."

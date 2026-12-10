@@ -1,0 +1,34 @@
+{
+  "name": "usemo",
+  "displayName": "UseMo Creative Studio",
+  "version": "0.2.5",
+  "description": "Autonomous creative studio skills and OAuth 2.1 / Poppy 1.0 Remote MCP connector for talking-head video, e-commerce product photography, Brand Kits, and multi-format paid social ad packs.",
+  "author": {
+    "name": "UseMo",
+    "url": "https://usemo.com"
+  },
+  "homepage": "https://usemo.com/agents",
+  "repository": "https://github.com/gaufire/usemo-mcp",
+  "license": "MIT",
+  "mcp": {
+    "transport": "streamable-http",
+    "url": "https://api.usemo.com/mcp"
+  },
+  "skills": [
+    "skills/on-brand-ad-creative",
+    "skills/ecommerce-product-photography",
+    "skills/ai-video-storyboard",
+    "skills/brand-lora-assets",
+    "skills/usemo-brand-video",
+    "skills/usemo-image-and-collateral",
+    "skills/usemo-api-integration",
+    "skills/usemo-talking-head-video",
+    "skills/usemo-ad-creatives-batch",
+    "skills/usemo-product-photos",
+    "skills/usemo-ai-presenter-twin",
+    "skills/usemo-url-to-video",
+    "skills/usemo-corporate-headshots",
+    "skills/usemo-ugc-consented-swaps",
+    "skills/usemo-outreach-campaigns"
+  ]
+}

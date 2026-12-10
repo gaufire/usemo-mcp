@@ -1,8 +1,8 @@
 {
   "name": "usemo",
   "displayName": "UseMo",
-  "version": "0.2.4",
-  "description": "Create talking-head & AI avatar videos, bulk sales pitch batches, studio product photos, corporate headshots, multi-format ad creatives, consented GIF/meme face swaps, social posts, and SEO articles from Claude Code.",
+  "version": "0.2.5",
+  "description": "Create talking-head & AI avatar videos, bulk sales pitch batches, studio product photos, corporate headshots, multi-format ad creatives, consented GIF/meme face swaps, social posts, and SEO articles from Claude Code and Claude Desktop.",
   "author": {
     "name": "UseMo",
     "url": "https://usemo.com"
@@ -13,16 +13,21 @@
   "keywords": [
     "usemo",
     "mcp",
+    "mcp-apps",
     "video",
     "talking-head",
     "digital-twin",
-    "image-generation",
+    "product-photography",
     "ad-creative",
     "corporate-headshots",
     "presentations"
   ],
   "mcpServers": "./.mcp.json",
   "skills": [
+    "./skills/on-brand-ad-creative",
+    "./skills/ecommerce-product-photography",
+    "./skills/ai-video-storyboard",
+    "./skills/brand-lora-assets",
     "./skills/usemo-brand-video",
     "./skills/usemo-image-and-collateral",
     "./skills/usemo-api-integration",
