@@ -242,14 +242,29 @@ def run_live_checks(web_url: str, api_url: str, mcp_url: str) -> int:
         f"HTTP {sc}; CT={hdrs.get('content-type', '')}; Accept-Query={hdrs.get('accept-query', '')}",
     )
 
-    # OAuth Authorization Server Metadata
-    sc, _, raw = _http_fetch(f"{api}/.well-known/oauth-authorization-server")
+    # OAuth Authorization Server Metadata (matched against poppy.json auth.issuer)
+    sc_p, _, raw_p = _http_fetch(f"{web}/.well-known/poppy.json")
+    expected_issuer = api
+    if sc_p == 200:
+        try:
+            expected_issuer = (
+                json.loads(raw_p.decode("utf-8")).get("auth", {}).get("issuer") or api
+            ).rstrip("/")
+        except Exception:
+            expected_issuer = api
+    issuer_parsed = urllib.request.urlparse(expected_issuer)
+    issuer_origin = f"{issuer_parsed.scheme}://{issuer_parsed.netloc}"
+    issuer_path = issuer_parsed.path.rstrip("/")
+    as_well_known = f"{issuer_origin}/.well-known/oauth-authorization-server{issuer_path}"
+    sc, _, raw = _http_fetch(as_well_known)
+    if sc != 200:
+        sc, _, raw = _http_fetch(f"{api}/.well-known/oauth-authorization-server")
     as_ok = False
     as_detail = f"HTTP {sc}"
     if sc == 200:
         md = json.loads(raw.decode("utf-8"))
         as_ok = (
-            md.get("issuer") == api
+            str(md.get("issuer") or "").rstrip("/") == expected_issuer
             and web in (md.get("protected_resources") or [])
             and "private_key_jwt" in (md.get("token_endpoint_auth_methods_supported") or [])
             and bool(md.get("client_id_metadata_document_supported"))
