@@ -1,0 +1,4 @@
+interface:
+  display_name: "E-Commerce Product Photography"
+  short_description: "Generate quality-gated studio product photos & lifestyle packshots (4 cr)"
+  default_prompt: "Use $ecommerce-product-photography to check my workspace credits, quote a studio product photo shoot, and generate quality-gated e-commerce product stills."

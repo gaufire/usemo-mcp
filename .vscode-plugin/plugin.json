@@ -1,0 +1,39 @@
+{
+  "name": "usemo",
+  "displayName": "UseMo Creative Studio",
+  "version": "0.2.5",
+  "description": "Connect VS Code and GitHub Copilot to UseMo Remote MCP (2026-07-28 + SEP-1865 MCP Apps) for talking-head videos, studio product photos, Brand Kit grounding, corporate headshots, and multi-format ad packs.",
+  "publisher": "usemo",
+  "author": {
+    "name": "UseMo",
+    "url": "https://usemo.com"
+  },
+  "homepage": "https://usemo.com/agents",
+  "repository": "https://github.com/gaufire/usemo-mcp",
+  "license": "MIT",
+  "icon": "assets/usemo-logo.png",
+  "mcpServers": "configs/vscode.json",
+  "mcpApps": [
+    "ui://usemo/asset-gallery",
+    "ui://usemo/brand-kit-picker",
+    "ui://usemo/storyboard-director",
+    "ui://usemo/batch-grid"
+  ],
+  "skills": [
+    "skills/on-brand-ad-creative",
+    "skills/ecommerce-product-photography",
+    "skills/ai-video-storyboard",
+    "skills/brand-lora-assets",
+    "skills/usemo-brand-video",
+    "skills/usemo-image-and-collateral",
+    "skills/usemo-api-integration",
+    "skills/usemo-talking-head-video",
+    "skills/usemo-ad-creatives-batch",
+    "skills/usemo-product-photos",
+    "skills/usemo-ai-presenter-twin",
+    "skills/usemo-url-to-video",
+    "skills/usemo-corporate-headshots",
+    "skills/usemo-ugc-consented-swaps",
+    "skills/usemo-outreach-campaigns"
+  ]
+}

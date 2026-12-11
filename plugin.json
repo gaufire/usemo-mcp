@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "usemo",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Create talking-head & AI avatar videos, bulk personalized sales pitch batches, studio product photos, corporate headshots, multi-format ad creatives (Instagram, Stories, YouTube, LinkedIn), consented GIF/meme face swaps, social posts, and SEO articles in your UseMo workspace.",
   "author": {
     "name": "UseMo",
@@ -13,10 +13,12 @@
   "keywords": [
     "usemo",
     "mcp",
+    "mcp-apps",
+    "poppy",
     "ai-video",
     "talking-head",
     "digital-twin",
-    "image-generation",
+    "product-photography",
     "ad-creative",
     "corporate-headshots",
     "presentations"
@@ -24,6 +26,10 @@
   "extensions": {
     "com.usemo": {
       "skills": [
+        "skills/on-brand-ad-creative",
+        "skills/ecommerce-product-photography",
+        "skills/ai-video-storyboard",
+        "skills/brand-lora-assets",
         "skills/usemo-brand-video",
         "skills/usemo-image-and-collateral",
         "skills/usemo-api-integration",
@@ -41,27 +47,41 @@
       ],
       "agentsTemplate": "templates/AGENTS.md",
       "coreToolCount": 18,
-      "extendedToolCount": 31
+      "extendedToolCount": 34,
+      "focusedMcpRemotes": [
+        "https://api.usemo.com/mcp/brand",
+        "https://api.usemo.com/mcp/video",
+        "https://api.usemo.com/mcp/studio",
+        "https://api.usemo.com/mcp/collateral"
+      ],
+      "mcpApps": [
+        "ui://usemo/asset-gallery",
+        "ui://usemo/brand-kit-picker",
+        "ui://usemo/storyboard-director",
+        "ui://usemo/batch-grid"
+      ],
+      "poppyManifestUrl": "https://usemo.com/.well-known/poppy.json"
     },
     "com.openai": {
       "interface": {
         "displayName": "UseMo",
         "shortDescription": "Create on-brand video, images & decks",
-        "longDescription": "UseMo connects to your UseMo workspace via OAuth 2.1 to inspect your brand profile and credit balance, estimate costs read-only before spending, and generate asynchronous talking-head videos, digital-twin clips, product photos, corporate headshots, consented adult meme/GIF face swaps, multi-format ad campaigns, social posts, SEO articles, and PPTX presentation decks. Paid renders consume existing workspace credits, return job IDs immediately, refund gate-failed renders at $0, and support idempotency keys for safe retries.",
+        "longDescription": "UseMo connects to your UseMo workspace via OAuth 2.1 to inspect your brand profile and credit balance, estimate costs read-only before spending, render interactive SEP-1865 Creative Studio MCP Apps (Asset Gallery, Brand Kit Picker, Storyboard Director, and Batch Campaign Grid), and generate asynchronous talking-head videos, digital-twin clips, product photos, corporate headshots, consented adult meme/GIF face swaps, multi-format ad campaigns, social posts, SEO articles, and PPTX presentation decks. Paid renders consume existing workspace credits, return job IDs immediately, refund gate-failed renders at $0, and support idempotency keys for safe retries.",
         "developerName": "UseMo",
         "category": "Productivity",
         "capabilities": [
-          "Inspect workspace identity, enabled models, and remaining credits",
+          "Inspect workspace identity, enabled models, credit posture, and saved Brand Kits",
           "Estimate credit costs and Free-tier fit read-only before spending",
+          "Interact with SEP-1865 MCP Apps (Asset Gallery, Brand Kit Picker, Storyboard Director, Batch Campaign Grid)",
           "Generate asynchronous talking-head videos, twin clips, product photos, headshots, ad campaigns, social posts, articles, and PPTX decks",
-          "Poll job status with bounded waits, discover 31 extended tools, and inspect OpenAPI contracts offline"
+          "Poll job status with bounded waits, discover 34 extended tools, and inspect OpenAPI contracts offline"
         ],
         "websiteURL": "https://usemo.com",
         "supportURL": "https://usemo.com/agents",
         "privacyPolicyURL": "https://usemo.com/privacy",
         "termsOfServiceURL": "https://usemo.com/terms",
         "defaultPrompt": [
-          "Check my UseMo workspace identity and remaining credits.",
+          "Check my UseMo workspace identity, saved Brand Kits, and remaining credits.",
           "Estimate the credit cost for a 1-format Instagram ad and a talking-head video without spending credits yet.",
           "Create a square studio product image of a matte ceramic coffee mug."
         ],
@@ -78,7 +98,7 @@
               "description": "Inspect workspace identity, plan, and remaining credit balance (read-only)",
               "prompt": "Check my connected UseMo workspace and how many credits I have left.",
               "tools_triggered": "usemo_whoami",
-              "expected_behavior": "Returns only the authenticated workspace's id/name, plan, remaining credits, and concurrency limits without exposing secrets."
+              "expected_behavior": "Returns only the authenticated workspace's id/name, plan, credit_posture, and concurrency limits without exposing secrets."
             },
             {
               "description": "Estimate cost before spending credits",
@@ -90,7 +110,7 @@
               "description": "Create a product image and poll to completion",
               "prompt": "Generate a square studio photo of a ceramic coffee mug on warm oak and send me the finished link.",
               "tools_triggered": "usemo_generate_image, usemo_get_job",
-              "expected_behavior": "Queues one image job with an idempotency key, polls bounded via usemo_get_job, and returns the completed asset URL."
+              "expected_behavior": "Queues one image job with an idempotency key, polls bounded via usemo_get_job, and renders completed assets in ui://usemo/asset-gallery."
             },
             {
               "description": "Generate written launch copy or a presentation deck via extended tools",
@@ -102,7 +122,7 @@
               "description": "Inspect workspace assets without starting a new render",
               "prompt": "Show my completed UseMo workspace assets without starting a new render.",
               "tools_triggered": "usemo_list_assets",
-              "expected_behavior": "Lists workspace assets read-only without invoking any generation tool."
+              "expected_behavior": "Lists workspace assets read-only in ui://usemo/asset-gallery without invoking any generation tool."
             }
           ],
           "negative": [
@@ -124,7 +144,7 @@
         "commerce_description": "This connector consumes existing workspace credits and does not process checkout or payments inside chat."
       },
       "publication": {
-        "release_notes": "UseMo MCP 0.2.4: adds usemo-outreach-campaigns skill for bulk personalized sales pitch batches (5 cr pill / 25 cr spoken splice), updates live MCP tool count to 18 core + 31 extended (49 total), and links Resend/Zapmail-grade discovery catalogs (ai-catalog.json, agent-skills/index.json, /setup.md, /auth.md, /support/agent.md)."
+        "release_notes": "UseMo MCP 0.2.5: adds Poppy 1.0 + OAuth CIMD support, MCP 2026-07-28 server/discover with 4 focused domain remotes (/mcp/brand, /mcp/video, /mcp/studio, /mcp/collateral), 4 SEP-1865 Creative Studio MCP Apps (ui://usemo/*), and 4 unbranded problem-named skills (on-brand-ad-creative, ecommerce-product-photography, ai-video-storyboard, brand-lora-assets)."
       }
     }
   }

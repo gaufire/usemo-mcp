@@ -13,7 +13,10 @@ UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwe
 - **Machine-Readable Catalogs:** [AI Catalog (ARD v1.0)](https://usemo.com/.well-known/ai-catalog.json) | [Agent Skills Index](https://usemo.com/.well-known/agent-skills/index.json) | [API Catalog (RFC 9727)](https://usemo.com/.well-known/api-catalog) | [Agent Docs Search](https://usemo.com/.well-known/search?q=talking+head)
 - **Agent & API Hub:** [https://usemo.com/agents](https://usemo.com/agents) ([Markdown](https://usemo.com/agents.md))
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
-- **Public MCP Server Card (18 curated core tools + 31 extended tools, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
+- **Public MCP Server Card (18 curated core tools + 34 extended tools, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
+- **Personal Agent Protocol (Poppy 1.0 Manifest):** [https://usemo.com/.well-known/poppy.json](https://usemo.com/.well-known/poppy.json)
+- **Focused Domain MCP Servers:** `/mcp/brand`, `/mcp/video`, `/mcp/studio`, and `/mcp/collateral` on `https://api.usemo.com`
+- **SEP-1865 Creative Studio MCP Apps (`io.modelcontextprotocol/ui`):** `ui://usemo/asset-gallery`, `ui://usemo/brand-kit-picker`, `ui://usemo/storyboard-director`, `ui://usemo/batch-grid`
 - **Live Quality Telemetry:** [https://api.usemo.com/api/public/quality](https://api.usemo.com/api/public/quality)
 - **REST OpenAPI 3.1:** [https://api.usemo.com/api/openapi.json](https://api.usemo.com/api/openapi.json)
 - **Identity, Voice & Likeness Authorization Policy:** [`docs/LIKENESS-AND-CONSENT.md`](docs/LIKENESS-AND-CONSENT.md)
@@ -227,11 +230,20 @@ Start read-only, estimate cost before spending workspace credits, and poll async
 
 ## Composable Agent Skills (`SKILL.md`)
 
-Install all skills with one command (works with Cursor, Claude Code, Codex, Gemini CLI, and the `skills` CLI), or install only the task skills your workflow uses. Delete a skill folder anytime to remove it.
+Install all skills with one command (works with Cursor, Claude Code, Codex, Gemini CLI, OpenClaw, and the `skills` CLI), or install only the task skills your workflow uses. Delete a skill folder anytime to remove it.
 
 ```bash
 npx skills add gaufire/usemo-mcp
 ```
+
+### Unbranded Problem-Named Skills (`skills.sh` & ClawHub Discovery)
+
+| Skill | Problem & Interactive MCP Apps | Published Credits |
+|---|---|---|
+| [`on-brand-ad-creative`](skills/on-brand-ad-creative/SKILL.md) | Generate Brand-Kit-grounded 1-to-4-format paid social ad packs and social graphics (`ui://usemo/brand-kit-picker`, `ui://usemo/batch-grid`) | `40` cr/format (`160` cr 4-pack), `2` cr social |
+| [`ecommerce-product-photography`](skills/ecommerce-product-photography/SKILL.md) | Studio e-commerce product packshots and lifestyle hero stills (`ui://usemo/asset-gallery` with Remix / Upscale) | `4` cr flat (`$0` on gate failure) |
+| [`ai-video-storyboard`](skills/ai-video-storyboard/SKILL.md) | Multi-shot video storyboard planning, 0-cr look/voice proof, and lip-synced presenter renders (`ui://usemo/storyboard-director`) | `0` cr proof, `120` cr draft, `+30` cr Full HD |
+| [`brand-lora-assets`](skills/brand-lora-assets/SKILL.md) | Lock Brand Kits, style memory, and consented AI twins across recurring assets (`ui://usemo/brand-kit-picker`) | `0` cr Brand Kit read/learn; `5` cr headshots; `150` cr twin video |
 
 ### Top-7 Job Skills
 

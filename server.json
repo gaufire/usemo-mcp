@@ -3,7 +3,7 @@
   "name": "io.github.gaufire/usemo-mcp",
   "title": "UseMo",
   "description": "Create talking-head videos, sales pitch batches, AI avatars, product photos, headshots, and ads.",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "websiteUrl": "https://usemo.com/agents",
   "repository": {
     "url": "https://github.com/gaufire/usemo-mcp",
