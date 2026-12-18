@@ -21,18 +21,18 @@ Preserve existing provider and framework choices unless the user asks to switch.
 2. **Estimate cost before spending:** Call `usemo_estimate_cost` (or `usemo_talking_head` with `quote_only: true`) before queueing a paid job. Failed or quality-gate-rejected renders cost `$0` (held credits refund automatically).
 3. **Pass an idempotency key on every paid call:** Send a stable `idempotency_key` (MCP/SDK) or `X-Idempotency-Key` header (REST, UUIDv4, honored for 24 hours).
 4. **Poll asynchronously with `usemo_get_job`:** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec`. Timeouts do not cancel active jobs; resume polling the same `job_id` or retry submission only with the exact same `idempotency_key` and payload.
-5. **Discover extended tools on demand:** UseMo exposes 18 curated core tools by default and 31 extended tools (bulk sales outreach campaigns, slide decks, SEO articles, storyboard planning, twin listing, voice synthesis, job cancellation, Cartoon Studio) via `usemo_discover_tools`.
+5. **Discover extended tools on demand:** UseMo exposes `14` core tools by default and `53` extended tools (`67` total: social posts, slide decks, SEO articles, storyboard planning, twin listing, voice synthesis, job cancellation, GIF/meme swaps, Cartoon Studio, `usemo_openapi_get`) via `usemo_discover_tools` and `usemo_run_tool`.
 6. **Protect credentials and assets:** Never ask for, embed, or log `usm_...` API keys in chat or client code, and never send `X-API-Key` to CDN download hosts. Persist `asset_id` values rather than expiring signed URLs.
 
 ### Top-7 Job Quick Reference
 
 - **Talking-head video (`150` cr per 15 s of speech from lines; `150` cr per video from a brief):** `usemo_talking_head` / `usemo_create_video` (`https://usemo.com/jobs/talking-head-video`)
-- **Ad creatives & social posts (`40` cr/format; `160` cr 4-format pack; `2` cr social post):** `usemo_create_ads_campaign` / `usemo_create_social_post` (`https://usemo.com/jobs/ad-creatives-batch`)
+- **Ad creatives & social posts (`25` cr/format; `100` cr 4-format pack fits Free `150` cr; `2` cr social post):** `usemo_create_ads_campaign` / `usemo_run_tool(usemo_create_social_post)` (`https://usemo.com/jobs/ad-creatives-batch`)
 - **Product photos (`4` cr flat):** `usemo_generate_image` (`https://usemo.com/jobs/product-photos`)
-- **AI presenter / digital twin (`150` cr):** `usemo_script_to_video(twin_id)` / `usemo_render_twin` (`https://usemo.com/jobs/ai-presenter-twin`)
-- **Website URL to video (`150` cr video):** `usemo_learn_context` -> `usemo_create_video` (`https://usemo.com/jobs/url-to-video`)
+- **AI presenter / digital twin (`150` cr; twin avatar renders paused):** `usemo_run_tool(usemo_script_to_video / usemo_render_twin)` (`https://usemo.com/jobs/ai-presenter-digital-twin`)
+- **Website URL to video (`0` cr context + `150` cr video):** `usemo_learn_context` -> `usemo_create_video` (`https://usemo.com/jobs/url-to-video`)
 - **Corporate headshots (`5` cr):** `usemo_create_profile_pic` (`https://usemo.com/jobs/corporate-headshots`)
-- **UGC ads & consented swaps (`25` cr GIF swap, `1.5` cr meme swap):** `usemo_gif_face_swap` / `usemo_meme_face_swap` (`https://usemo.com/jobs/ugc-consented-swaps`)
+- **UGC ads & consented swaps (`25` cr GIF swap, `3` cr meme swap):** `usemo_run_tool(usemo_gif_face_swap / usemo_meme_face_swap)` (`https://usemo.com/jobs/ugc-and-face-swap`)
 
 ### Identity, Voice & Likeness Authorization
 

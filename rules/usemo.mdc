@@ -17,19 +17,19 @@ Always follow this sequence for paid media generation:
 4. **Poll asynchronously (`usemo_get_job`):** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec` until `status` is `completed`, `failed`, or `cancelled`.
    - Polling timeouts do **not** cancel active jobs; call `usemo_get_job` again instead of resubmitting.
    - Persist `asset_id` values; signed CDN URLs expire and can be refreshed via asset lookup without re-rendering. Never send `X-API-Key` to CDN URLs.
-   - Use `usemo_discover_tools` to search the 31 extended tools (outreach campaigns, slide decks, SEO articles, storyboard planning, job cancellation, twin management, Cartoon Studio) and `usemo_openapi_get` to inspect REST schemas offline.
+   - Use `usemo_discover_tools` and `usemo_run_tool` to search and call the `53` extended tools (social posts, slide decks, SEO articles, storyboard planning, job cancellation, twin management, GIF/meme swaps, Cartoon Studio, `usemo_openapi_get`) alongside the `14` core tools (`67` total).
 
 ## 2. Top-7 Job Router
 
-| Job | Core MCP Tool(s) | Published Credits | Guide |
+| Job | Core / Extended MCP Tool(s) | Published Credits | Guide |
 |---|---|---|---|
 | 1. Talking-head / spokesperson video | `usemo_talking_head`, `usemo_create_video` | `150` cr per 15 s of speech from lines; `150` cr per video from a brief (`$0` on gate failure) | `https://usemo.com/jobs/talking-head-video` |
-| 2. Multi-format ad creatives & social posts | `usemo_create_ads_campaign`, `usemo_create_social_post` | `40` cr/format (`40` cr 1-format Free path, `160` cr 4-format pack); `2` cr social post | `https://usemo.com/jobs/ad-creatives-batch` |
+| 2. Multi-format ad creatives & social posts | `usemo_create_ads_campaign`, `usemo_run_tool(usemo_create_social_post)` | `25` cr/format (`25` cr 1-format quickstart, `100` cr 4-format pack fits Free `150` cr); `2` cr social post | `https://usemo.com/jobs/ad-creatives-batch` |
 | 3. Product photos & marketing visuals | `usemo_generate_image` | `4` cr flat (`$0` on gate failure) | `https://usemo.com/jobs/product-photos` |
-| 4. AI presenter / digital twin video | `usemo_script_to_video(twin_id)`, `usemo_render_twin` | `150` cr (`$0` on gate failure) | `https://usemo.com/jobs/ai-presenter-twin` |
-| 5. Website / URL to brand-grounded video | `usemo_learn_context` -> `usemo_create_video` | Context + `150` cr video | `https://usemo.com/jobs/url-to-video` |
+| 4. AI presenter / digital twin video | `usemo_run_tool(usemo_script_to_video / usemo_render_twin)` | `150` cr (`$0` on gate failure; twin avatar renders paused in production) | `https://usemo.com/jobs/ai-presenter-digital-twin` |
+| 5. Website / URL to brand-grounded video | `usemo_learn_context` -> `usemo_create_video` | `0` cr context + `150` cr video (`25` cr/ad format) | `https://usemo.com/jobs/url-to-video` |
 | 6. Corporate & LinkedIn headshots | `usemo_create_profile_pic` | `5` cr (`$0` on gate failure) | `https://usemo.com/jobs/corporate-headshots` |
-| 7. UGC ads & consented GIF/meme swaps | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `usemo_create_video` | `25` cr GIF swap, `1.5` cr meme swap, `150` cr UGC video | `https://usemo.com/jobs/ugc-consented-swaps` |
+| 7. UGC ads & consented GIF/meme swaps | `usemo_run_tool(usemo_gif_face_swap / usemo_meme_face_swap)`, `usemo_create_video` | `25` cr GIF swap, `3` cr meme swap, `150` cr UGC video | `https://usemo.com/jobs/ugc-and-face-swap` |
 
 ## 3. Identity, Voice & Likeness Authorization
 
