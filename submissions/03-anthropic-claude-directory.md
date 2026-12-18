@@ -34,4 +34,4 @@
 Provide the non-MFA `marketplace-review@usemo.com` account from `00-reviewer-account-and-preflight.md` plus these verification prompts:
 1. `Check my UseMo workspace credit posture and show my saved Brand Kits.` -> Renders `ui://usemo/brand-kit-picker`.
 2. `Show my completed workspace assets.` -> Renders `ui://usemo/asset-gallery` with aspect-ratio badges and Remix/Upscale actions.
-3. `Quote the credit cost for a 4-format paid social ad campaign, then create a 1-format Instagram square ad for Northstar Coffee.` -> Quotes `160` vs `40` credits first, then renders in `ui://usemo/batch-grid`.
+3. `Quote the credit cost for a 4-format paid social ad campaign, then create a 1-format Instagram square ad for Northstar Coffee.` -> Quotes `100` vs `25` credits first, then renders in `ui://usemo/batch-grid`.
