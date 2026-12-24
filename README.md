@@ -13,7 +13,7 @@ UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwe
 - **Machine-Readable Catalogs:** [AI Catalog (ARD v1.0)](https://usemo.com/.well-known/ai-catalog.json) | [Agent Skills Index](https://usemo.com/.well-known/agent-skills/index.json) | [API Catalog (RFC 9727)](https://usemo.com/.well-known/api-catalog) | [Agent Docs Search](https://usemo.com/.well-known/search?q=talking+head)
 - **Agent & API Hub:** [https://usemo.com/agents](https://usemo.com/agents) ([Markdown](https://usemo.com/agents.md))
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
-- **Public MCP Server Card (18 curated core tools + 34 extended tools, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
+- **Public MCP Server Card (14 core tools + 53 extended tools = 67 total, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
 - **Personal Agent Protocol (Poppy 1.0 Manifest):** [https://usemo.com/.well-known/poppy.json](https://usemo.com/.well-known/poppy.json)
 - **Focused Domain MCP Servers:** `/mcp/brand`, `/mcp/video`, `/mcp/studio`, and `/mcp/collateral` on `https://api.usemo.com`
 - **SEP-1865 Creative Studio MCP Apps (`io.modelcontextprotocol/ui`):** `ui://usemo/asset-gallery`, `ui://usemo/brand-kit-picker`, `ui://usemo/storyboard-director`, `ui://usemo/batch-grid`
@@ -174,14 +174,14 @@ See the full routing tree at [https://usemo.com/agents/start.md](https://usemo.c
 | # | Job & Guide | Primary MCP / REST Entrypoints | Published Credits | When NOT to use UseMo |
 |---|---|---|---|---|
 | 1 | [**Talking-head & spokesperson video**](https://usemo.com/jobs/talking-head-video) | `usemo_talking_head`, `usemo_create_video`, `POST /api/v1/video/talking-head` (+ `/talking-head/quote`) | `150` cr per 15 s of speech from lines; `150` cr per video from a brief (`$0` on gate failure) | Not for live conversational avatars, WebRTC website receptionists, realtime video calls, phone calls, or frame-exact multi-minute NLE timelines. |
-| 2 | [**Multi-format ad creatives & social graphics**](https://usemo.com/jobs/ad-creatives-batch) | `usemo_create_ads_campaign`, `usemo_create_social_post` | `40` cr/format (`40` cr 1-format Free path, `160` cr 4-format pack); `2` cr social post | Not for editable Figma/Canva/vector layer files or direct auto-publishing/scheduling to social ad networks. |
+| 2 | [**Multi-format ad creatives & social graphics**](https://usemo.com/jobs/ad-creatives-batch) | `usemo_create_ads_campaign` (social posts via `usemo_run_tool`) | `25` cr/format (`25` cr 1-format quickstart, `100` cr 4-format pack fits Free `150` cr); `2` cr social post | Not for editable Figma/Canva/vector layer files or direct auto-publishing/scheduling to social ad networks. |
 | 3 | [**Product photos & quality-gated visuals**](https://usemo.com/jobs/product-photos) | `usemo_generate_image` (`POST /api/v1/generate`) | `4` cr flat (`$0` on gate failure) | Not for local-only / no-cloud uploads (use browser-local [usemo.com/tools](https://usemo.com/tools)), zero-retention / HIPAA workloads, custom raw ComfyUI/LoRA weight hosting, or SVG/CAD schematics. |
-| 4 | [**AI presenter / digital twin with cloned voice**](https://usemo.com/jobs/ai-presenter-twin) | `usemo_script_to_video(twin_id)`, `usemo_render_twin` (extended: `usemo_list_twins`, `usemo_synthesize_voice`) | `150` cr (`$0` on gate failure) | Never without verified enrollment authorization from the depicted adult. Not for live realtime voice/video cloning calls. |
-| 5 | [**Website / URL to brand-grounded video**](https://usemo.com/jobs/url-to-video) | `usemo_learn_context` -> `usemo_create_video` | Context + `150` cr video | Not for auth-walled intranets unreachable by UseMo's crawler (supply text context manually instead) or zero-retention scraping of confidential documents. |
+| 4 | [**AI presenter / digital twin with cloned voice**](https://usemo.com/jobs/ai-presenter-digital-twin) | `usemo_run_tool` with `usemo_script_to_video(twin_id)` / `usemo_render_twin` (extended: `usemo_list_twins`, `usemo_synthesize_voice`) | `150` cr (`$0` on gate failure; twin avatar renders paused in production with no charge when refused) | Never without verified enrollment authorization from the depicted adult. Not for live realtime voice/video cloning calls. |
+| 5 | [**Website / URL to brand-grounded video**](https://usemo.com/jobs/url-to-video) | `usemo_learn_context` -> `usemo_create_video` | `0` cr context crawl + `150` cr video (`25` cr/ad format) | Not for auth-walled intranets unreachable by UseMo's crawler (supply text context manually instead) or zero-retention scraping of confidential documents. |
 | 6 | [**Identity-locked corporate & LinkedIn headshots**](https://usemo.com/jobs/corporate-headshots) | `usemo_create_profile_pic` (`POST /api/v1/image/profile-pic`) | `5` cr (`$0` on gate failure) | Not for government ID, passport, or biometric verification photos, unconsented third-party photos, or minors. |
-| 7 | [**UGC ads & consented reaction / meme / GIF swaps**](https://usemo.com/jobs/ugc-consented-swaps) | `usemo_gif_face_swap`, `usemo_meme_face_swap`, `usemo_create_video`, `POST /api/v1/video/face-swap` | `25` cr GIF swap; `1.5` cr meme swap; `150` cr UGC video | Hard `422` refusal when authorization is missing or out of policy (unconsented likenesses, public figures without permission, minors under 18, NSFW media). Not for offline browser-local captioning (use [usemo.com/tools](https://usemo.com/tools)). |
+| 7 | [**UGC ads & consented reaction / meme / GIF swaps**](https://usemo.com/jobs/ugc-and-face-swap) | `usemo_run_tool` (`usemo_gif_face_swap`, `usemo_meme_face_swap`), `usemo_create_video`, `POST /api/v1/video/face-swap` | `25` cr GIF swap; `3` cr meme swap; `150` cr UGC video | Hard `422` refusal when authorization is missing or out of policy (unconsented likenesses, public figures without permission, minors under 18, NSFW media). Not for offline browser-local captioning (use [usemo.com/tools](https://usemo.com/tools)). |
 
-UseMo also exposes 31 extended tools via `usemo_discover_tools`, including bulk sales outreach campaigns (`POST /api/v1/outreach/campaigns`, `5` cr visual pill / `25` cr spoken greeting splice), `.pptx` presentation decks (`usemo_create_deck`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), and allow-listed Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
+UseMo also exposes `53` extended tools via `usemo_discover_tools` and `usemo_run_tool`, including `.pptx` presentation decks (`usemo_create_deck`), social post graphics (`usemo_create_social_post`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), offline OpenAPI inspection (`usemo_openapi_get`), and Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
 
 ---
 
@@ -199,27 +199,26 @@ UseMo enforces pre-generation authorization and safety checks on every digital t
 
 ---
 
-## 18 Curated Core Tools (+ 31 Extended Tools)
+## 14 Curated Core Tools (+ 53 Extended Tools = 67 Total)
 
-The UseMo MCP server exposes **18 curated core tools** by default so agent context stays compact, plus **31 extended tools** discoverable on demand via `usemo_discover_tools` (49 tools total).
+The UseMo MCP server exposes **14 core tools** by default so agent context stays compact, plus **53 extended tools** discoverable on demand via `usemo_discover_tools` and callable via `usemo_run_tool` (`67` tools total, matching `https://api.usemo.com/.well-known/mcp/server-card.json`).
 
 Start read-only, estimate cost before spending workspace credits, and poll asynchronous jobs safely:
 
 ```text
 1. Check my connected UseMo workspace and how many credits I have left. (usemo_whoami)
-2. Estimate the credit cost for a 2-line talking-head video and a 1-format Instagram ad without rendering yet. (usemo_estimate_cost)
+2. Estimate the credit cost for a 2-line talking-head video and a 4-format paid social ad pack without rendering yet. (usemo_estimate_cost)
 3. Generate a square studio product photo of a ceramic coffee mug on warm oak and wait for the URL. (usemo_generate_image -> usemo_get_job)
-4. Inspect the REST OpenAPI schema for /api/v1/video endpoints offline. (usemo_openapi_get)
+4. Discover and run extended tools like social posts, slide decks, or OpenAPI schema inspection. (usemo_discover_tools -> usemo_run_tool)
 ```
 
-| Category | Core Tools (18) | Credit / state behavior |
+| Category | Core Tools (14) | Credit / state behavior |
 |---|---|---|
-| **Start, identity & discovery (4)** | `usemo_get_started`, `usemo_whoami`, `usemo_discover_tools`, `usemo_openapi_get` | Read-only; zero secrets returned; `usemo_discover_tools` searches all 49 core + extended tools; `usemo_openapi_get` inspects REST contracts offline |
-| **Pricing & async jobs (2)** | `usemo_estimate_cost`, `usemo_get_job` | Read-only credit quotes (including Free-tier fit) and bounded job polling (`wait_sec`) |
-| **Video & digital twins (4)** | `usemo_talking_head`, `usemo_create_video`, `usemo_script_to_video`, `usemo_render_twin` | Asynchronous video jobs (`150` cr per video, or per 15 s of speech for `usemo_talking_head`; `$0` on gate failure); supports `idempotency_key` (`usemo_talking_head` also supports `quote_only: true`, a binding quote) |
-| **Ads, social & brand context (3)** | `usemo_create_ads_campaign`, `usemo_create_social_post`, `usemo_learn_context` | Multi-format ads (`40` cr/format), social graphics (`2` cr), and website-to-Brand-Hub extraction |
-| **Images, headshots & swaps (4)** | `usemo_generate_image`, `usemo_create_profile_pic`, `usemo_gif_face_swap`, `usemo_meme_face_swap` | Product photos (`4` cr), corporate headshots (`5` cr), consented GIF swaps (`25` cr), and consented meme swaps (`1.5` cr) |
-| **Asset library (1)** | `usemo_list_assets` | Read-only workspace asset listing (`asset_id` reuse for twins, social posts, and downloads) |
+| **Start, identity & discovery (4)** | `usemo_get_started`, `usemo_whoami`, `usemo_discover_tools`, `usemo_run_tool` | Read-only preflight + search and invoke all `53` extended tools (social posts, slide decks, GIF/meme swaps, twins, Cartoon Studio, `usemo_openapi_get`) |
+| **Pricing & async jobs (2)** | `usemo_estimate_cost`, `usemo_get_job` | Read-only credit quotes (`0` cr, including Free-tier fit) and bounded job polling (`wait_sec`) |
+| **Video & personalized outreach (3)** | `usemo_talking_head`, `usemo_create_video`, `usemo_create_outreach_campaign` | Asynchronous video jobs (`150` cr per started 15 s of speech or per brief; bulk sales outreach `5` cr visual pill / `25` cr spoken-name splice; `$0` on gate failure); supports `idempotency_key` and `quote_only: true` |
+| **Ads & brand context (2)** | `usemo_create_ads_campaign`, `usemo_learn_context` | Multi-format ads (`25` cr/format, `100` cr 4-pack fits Free `150` cr) and `0`-credit website-to-Brand-Hub extraction |
+| **Images, headshots & assets (3)** | `usemo_generate_image`, `usemo_create_profile_pic`, `usemo_list_assets` | Quality-gated product photos (`4` cr), corporate headshots (`5` cr), and read-only workspace asset listing (`asset_id` reuse) |
 
 ### Async Jobs, Idempotency & Refunds
 
@@ -240,7 +239,7 @@ npx skills add gaufire/usemo-mcp
 
 | Skill | Problem & Interactive MCP Apps | Published Credits |
 |---|---|---|
-| [`on-brand-ad-creative`](skills/on-brand-ad-creative/SKILL.md) | Generate Brand-Kit-grounded 1-to-4-format paid social ad packs and social graphics (`ui://usemo/brand-kit-picker`, `ui://usemo/batch-grid`) | `40` cr/format (`160` cr 4-pack), `2` cr social |
+| [`on-brand-ad-creative`](skills/on-brand-ad-creative/SKILL.md) | Generate Brand-Kit-grounded 1-to-4-format paid social ad packs and social graphics (`ui://usemo/brand-kit-picker`, `ui://usemo/batch-grid`) | `25` cr/format (`100` cr 4-pack), `2` cr social |
 | [`ecommerce-product-photography`](skills/ecommerce-product-photography/SKILL.md) | Studio e-commerce product packshots and lifestyle hero stills (`ui://usemo/asset-gallery` with Remix / Upscale) | `4` cr flat (`$0` on gate failure) |
 | [`ai-video-storyboard`](skills/ai-video-storyboard/SKILL.md) | Multi-shot video storyboard planning, 0-cr look/voice proof, and lip-synced presenter renders (`ui://usemo/storyboard-director`) | `0` cr proof, `120` cr draft, `+30` cr Full HD |
 | [`brand-lora-assets`](skills/brand-lora-assets/SKILL.md) | Lock Brand Kits, style memory, and consented AI twins across recurring assets (`ui://usemo/brand-kit-picker`) | `0` cr Brand Kit read/learn; `5` cr headshots; `150` cr twin video |
@@ -250,12 +249,12 @@ npx skills add gaufire/usemo-mcp
 | Skill | Job & Tools | Published Credits |
 |---|---|---|
 | [`usemo-talking-head-video`](skills/usemo-talking-head-video/SKILL.md) | Job 1: `usemo_talking_head` / `usemo_create_video` 1-call flow ([guide](https://usemo.com/jobs/talking-head-video)) | `150` cr per 15 s of speech (lines) or per video (brief) (`$0` failed) |
-| [`usemo-ad-creatives-batch`](skills/usemo-ad-creatives-batch/SKILL.md) | Job 2: `usemo_create_ads_campaign` (1-format Free path & 4-format pack) + `usemo_create_social_post` ([guide](https://usemo.com/jobs/ad-creatives-batch)) | `40` cr/format (`160` cr 4-pack), `2` cr social |
+| [`usemo-ad-creatives-batch`](skills/usemo-ad-creatives-batch/SKILL.md) | Job 2: `usemo_create_ads_campaign` (1-format quickstart & 4-format pack) + `usemo_create_social_post` ([guide](https://usemo.com/jobs/ad-creatives-batch)) | `25` cr/format (`100` cr 4-pack), `2` cr social |
 | [`usemo-product-photos`](skills/usemo-product-photos/SKILL.md) | Job 3: `usemo_generate_image` quality-gated visuals ([guide](https://usemo.com/jobs/product-photos)) | `4` cr flat (`$0` failed) |
-| [`usemo-ai-presenter-twin`](skills/usemo-ai-presenter-twin/SKILL.md) | Job 4: `usemo_script_to_video(twin_id)` & `usemo_render_twin` with enrollment verification ([guide](https://usemo.com/jobs/ai-presenter-twin)) | `150` cr (`$0` failed) |
-| [`usemo-url-to-video`](skills/usemo-url-to-video/SKILL.md) | Job 5: `usemo_learn_context` -> `usemo_create_video` ([guide](https://usemo.com/jobs/url-to-video)) | Context + `150` cr |
+| [`usemo-ai-presenter-twin`](skills/usemo-ai-presenter-twin/SKILL.md) | Job 4: `usemo_script_to_video(twin_id)` & `usemo_render_twin` with enrollment verification ([guide](https://usemo.com/jobs/ai-presenter-digital-twin)) | `150` cr (`$0` failed) |
+| [`usemo-url-to-video`](skills/usemo-url-to-video/SKILL.md) | Job 5: `usemo_learn_context` -> `usemo_create_video` ([guide](https://usemo.com/jobs/url-to-video)) | `0` cr context + `150` cr |
 | [`usemo-corporate-headshots`](skills/usemo-corporate-headshots/SKILL.md) | Job 6: `usemo_create_profile_pic` corporate/LinkedIn portraits ([guide](https://usemo.com/jobs/corporate-headshots)) | `5` cr (`$0` failed) |
-| [`usemo-ugc-consented-swaps`](skills/usemo-ugc-consented-swaps/SKILL.md) | Job 7: `usemo_gif_face_swap` & `usemo_meme_face_swap` (`consent_confirmed: true`) + UGC video ([guide](https://usemo.com/jobs/ugc-consented-swaps)) | `25` cr GIF, `1.5` cr meme, `150` cr UGC |
+| [`usemo-ugc-consented-swaps`](skills/usemo-ugc-consented-swaps/SKILL.md) | Job 7: `usemo_gif_face_swap` & `usemo_meme_face_swap` (`consent_confirmed: true`) + UGC video ([guide](https://usemo.com/jobs/ugc-and-face-swap)) | `25` cr GIF, `3` cr meme, `150` cr UGC |
 
 ### General Workflow & Integration Skills
 

@@ -14,7 +14,7 @@
 
 ## 2. Registered Interfaces in `poppy.json`
 
-1. `https://api.usemo.com/mcp` - Unified Creative Studio MCP Server (18 curated core tools)
+1. `https://api.usemo.com/mcp` - Unified Creative Studio MCP Server (14 curated core tools + 53 extended = 67 total)
 2. `https://api.usemo.com/mcp/brand` - Brand Hub, Brand Kit Picker, and consented AI twin MCP server (8 tools)
 3. `https://api.usemo.com/mcp/video` - Storyboard planning, talking-head presenter, and script-to-video MCP server (9 tools)
 4. `https://api.usemo.com/mcp/studio` - Studio product photography, corporate headshots, and consented swaps MCP server (9 tools)

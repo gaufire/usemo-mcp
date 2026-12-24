@@ -8,7 +8,7 @@ description: Render lip-synced AI presenter videos using an enrolled adult digit
 Generate identity-locked presenter videos from a verbatim script (`usemo_script_to_video` with `twin_id`) or from an existing workspace voiceover audio asset (`usemo_render_twin`).
 
 Canonical references:
-- Job guide: `https://usemo.com/jobs/ai-presenter-twin`
+- Job guide: `https://usemo.com/jobs/ai-presenter-digital-twin`
 - Agent Job Router: `https://usemo.com/agents/start.md`
 - Identity & Likeness Authorization Policy: `docs/LIKENESS-AND-CONSENT.md`
 - Hosted MCP: `https://api.usemo.com/mcp` | Local stdio MCP: `npx -y @usemo.com/mcp`
