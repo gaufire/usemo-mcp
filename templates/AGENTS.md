@@ -21,7 +21,7 @@ Preserve existing provider and framework choices unless the user asks to switch.
 2. **Estimate cost before spending:** Call `usemo_estimate_cost` (or `usemo_talking_head` with `quote_only: true`) before queueing a paid job. Failed or quality-gate-rejected renders cost `$0` (held credits refund automatically).
 3. **Pass an idempotency key on every paid call:** Send a stable `idempotency_key` (MCP/SDK) or `X-Idempotency-Key` header (REST, UUIDv4, honored for 24 hours).
 4. **Poll asynchronously with `usemo_get_job`:** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec`. Timeouts do not cancel active jobs; resume polling the same `job_id` or retry submission only with the exact same `idempotency_key` and payload.
-5. **Discover extended tools on demand:** UseMo exposes `14` core tools by default and `53` extended tools (`67` total: social posts, slide decks, SEO articles, storyboard planning, twin listing, voice synthesis, job cancellation, GIF/meme swaps, Cartoon Studio, `usemo_openapi_get`) via `usemo_discover_tools` and `usemo_run_tool`.
+5. **Discover extended tools on demand:** UseMo exposes `14` core tools by default and `66` extended tools (`80` total: music `usemo_generate_music` 1–2 cr, SFX `usemo_generate_sfx` 1 cr, social posts, slide decks, SEO articles, storyboard planning, twin listing, voice synthesis, job cancellation, GIF/meme swaps, Cartoon Studio, `usemo_openapi_get`) via `usemo_discover_tools` and `usemo_run_tool`.
 6. **Protect credentials and assets:** Never ask for, embed, or log `usm_...` API keys in chat or client code, and never send `X-API-Key` to CDN download hosts. Persist `asset_id` values rather than expiring signed URLs.
 
 ### Top-7 Job Quick Reference

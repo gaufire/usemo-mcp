@@ -17,7 +17,7 @@ Always follow this sequence for paid media generation:
 4. **Poll asynchronously (`usemo_get_job`):** Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) with bounded `wait_sec` until `status` is `completed`, `failed`, or `cancelled`.
    - Polling timeouts do **not** cancel active jobs; call `usemo_get_job` again instead of resubmitting.
    - Persist `asset_id` values; signed CDN URLs expire and can be refreshed via asset lookup without re-rendering. Never send `X-API-Key` to CDN URLs.
-   - Use `usemo_discover_tools` and `usemo_run_tool` to search and call the `53` extended tools (social posts, slide decks, SEO articles, storyboard planning, job cancellation, twin management, GIF/meme swaps, Cartoon Studio, `usemo_openapi_get`) alongside the `14` core tools (`67` total).
+   - Use `usemo_discover_tools` and `usemo_run_tool` to search and call the `66` extended tools (music `usemo_generate_music`, SFX `usemo_generate_sfx`, social posts, slide decks, SEO articles, storyboard planning, job cancellation, twin management, GIF/meme swaps, Cartoon Studio, `usemo_openapi_get`) alongside the `14` core tools (`80` total).
 
 ## 2. Top-7 Job Router
 
