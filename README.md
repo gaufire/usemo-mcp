@@ -13,7 +13,7 @@ UseMo runs open-source and third-party base models (such as FLUX, SDXL, Wan, Qwe
 - **Machine-Readable Catalogs:** [AI Catalog (ARD v1.0)](https://usemo.com/.well-known/ai-catalog.json) | [Agent Skills Index](https://usemo.com/.well-known/agent-skills/index.json) | [API Catalog (RFC 9727)](https://usemo.com/.well-known/api-catalog) | [Agent Docs Search](https://usemo.com/.well-known/search?q=talking+head)
 - **Agent & API Hub:** [https://usemo.com/agents](https://usemo.com/agents) ([Markdown](https://usemo.com/agents.md))
 - **Agent Index (`llms.txt`):** [https://usemo.com/llms.txt](https://usemo.com/llms.txt)
-- **Public MCP Server Card (14 core tools + 53 extended tools = 67 total, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
+- **Public MCP Server Card (14 core tools + 66 extended tools = 80 total, no login required):** [https://api.usemo.com/.well-known/mcp/server-card.json](https://api.usemo.com/.well-known/mcp/server-card.json)
 - **Personal Agent Protocol (Poppy 1.0 Manifest):** [https://usemo.com/.well-known/poppy.json](https://usemo.com/.well-known/poppy.json)
 - **Focused Domain MCP Servers:** `/mcp/brand`, `/mcp/video`, `/mcp/studio`, and `/mcp/collateral` on `https://api.usemo.com`
 - **SEP-1865 Creative Studio MCP Apps (`io.modelcontextprotocol/ui`):** `ui://usemo/asset-gallery`, `ui://usemo/brand-kit-picker`, `ui://usemo/storyboard-director`, `ui://usemo/batch-grid`
@@ -181,7 +181,7 @@ See the full routing tree at [https://usemo.com/agents/start.md](https://usemo.c
 | 6 | [**Identity-locked corporate & LinkedIn headshots**](https://usemo.com/jobs/corporate-headshots) | `usemo_create_profile_pic` (`POST /api/v1/image/profile-pic`) | `5` cr (`$0` on gate failure) | Not for government ID, passport, or biometric verification photos, unconsented third-party photos, or minors. |
 | 7 | [**UGC ads & consented reaction / meme / GIF swaps**](https://usemo.com/jobs/ugc-and-face-swap) | `usemo_run_tool` (`usemo_gif_face_swap`, `usemo_meme_face_swap`), `usemo_create_video`, `POST /api/v1/video/face-swap` | `25` cr GIF swap; `3` cr meme swap; `150` cr UGC video | Hard `422` refusal when authorization is missing or out of policy (unconsented likenesses, public figures without permission, minors under 18, NSFW media). Not for offline browser-local captioning (use [usemo.com/tools](https://usemo.com/tools)). |
 
-UseMo also exposes `53` extended tools via `usemo_discover_tools` and `usemo_run_tool`, including `.pptx` presentation decks (`usemo_create_deck`), social post graphics (`usemo_create_social_post`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), offline OpenAPI inspection (`usemo_openapi_get`), and Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
+UseMo also exposes `66` extended tools via `usemo_discover_tools` and `usemo_run_tool`, including broadcast-mastered music & 11-language songs (`usemo_generate_music` → `POST /api/v1/audio/music`, `1` cr fast / `2` cr studio), commercial-safe `CC0-1.0` sound effects (`usemo_generate_sfx` → `POST /api/v1/audio/sfx`, `1` cr), `.pptx` presentation decks (`usemo_create_deck`), social post graphics (`usemo_create_social_post`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), offline OpenAPI inspection (`usemo_openapi_get`), and Cartoon Studio episodes (`usemo_cartoon_*`). Standalone speech-to-text transcription is not supported.
 
 ---
 
@@ -199,9 +199,9 @@ UseMo enforces pre-generation authorization and safety checks on every digital t
 
 ---
 
-## 14 Curated Core Tools (+ 53 Extended Tools = 67 Total)
+## 14 Curated Core Tools (+ 66 Extended Tools = 80 Total)
 
-The UseMo MCP server exposes **14 core tools** by default so agent context stays compact, plus **53 extended tools** discoverable on demand via `usemo_discover_tools` and callable via `usemo_run_tool` (`67` tools total, matching `https://api.usemo.com/.well-known/mcp/server-card.json`).
+The UseMo MCP server exposes **14 core tools** by default so agent context stays compact, plus **66 extended tools** discoverable on demand via `usemo_discover_tools` and callable via `usemo_run_tool` (`80` tools total, matching `https://api.usemo.com/.well-known/mcp/server-card.json`).
 
 Start read-only, estimate cost before spending workspace credits, and poll asynchronous jobs safely:
 
@@ -214,7 +214,7 @@ Start read-only, estimate cost before spending workspace credits, and poll async
 
 | Category | Core Tools (14) | Credit / state behavior |
 |---|---|---|
-| **Start, identity & discovery (4)** | `usemo_get_started`, `usemo_whoami`, `usemo_discover_tools`, `usemo_run_tool` | Read-only preflight + search and invoke all `53` extended tools (social posts, slide decks, GIF/meme swaps, twins, Cartoon Studio, `usemo_openapi_get`) |
+| **Start, identity & discovery (4)** | `usemo_get_started`, `usemo_whoami`, `usemo_discover_tools`, `usemo_run_tool` | Read-only preflight + search and invoke all `66` extended tools (music `usemo_generate_music`, SFX `usemo_generate_sfx`, social posts, slide decks, GIF/meme swaps, twins, Cartoon Studio, `usemo_openapi_get`) |
 | **Pricing & async jobs (2)** | `usemo_estimate_cost`, `usemo_get_job` | Read-only credit quotes (`0` cr, including Free-tier fit) and bounded job polling (`wait_sec`) |
 | **Video & personalized outreach (3)** | `usemo_talking_head`, `usemo_create_video`, `usemo_create_outreach_campaign` | Asynchronous video jobs (`150` cr per started 15 s of speech or per brief; bulk sales outreach `5` cr visual pill / `25` cr spoken-name splice; `$0` on gate failure); supports `idempotency_key` and `quote_only: true` |
 | **Ads & brand context (2)** | `usemo_create_ads_campaign`, `usemo_learn_context` | Multi-format ads (`25` cr/format, `100` cr 4-pack fits Free `150` cr) and `0`-credit website-to-Brand-Hub extraction |
