@@ -5,7 +5,7 @@ description: Generate original broadcast-ready music beds, 11-language vocal son
 
 # UseMo Original Music, Songs and Commercial SFX
 
-Generate broadcast-ready 48 kHz stereo music beds, 11-language vocal songs and commercial CC0-1.0 sound effects using `usemo_generate_music` (`POST /api/v1/audio/music`) and `usemo_generate_sfx` (`POST /api/v1/audio/sfx`) via `usemo_run_tool`, or test live with zero auth via `POST /api/v1/public/audio/taste`.
+Generate broadcast-ready 48 kHz stereo music beds, 11-language vocal songs, commercial CC0-1.0 sound effects, and 1-click auto-scored MP4 videos using `usemo_generate_music` (`POST /api/v1/audio/music`), `usemo_generate_sfx` (`POST /api/v1/audio/sfx`), and `usemo_score_video` (`POST /api/v1/audio/score-video`) via `usemo_run_tool`, or test live with zero auth via `POST /api/v1/public/audio/taste`.
 
 Canonical references:
 - Live showcase & free Taste It page: `https://usemo.com/features/music-and-sfx` (`https://usemo.com/music`)
@@ -17,12 +17,13 @@ Canonical references:
 
 | Axis | UseMo Music & SFX | Suno (Pro / Premier) | ElevenLabs Direct API | Udio |
 | --- | --- | --- | --- | --- |
-| **Official API + MCP** | Yes: REST `/api/v1/audio/{music,sfx}` + MCP `usemo_generate_music` / `usemo_generate_sfx` | No official public API | REST API (no hosted MCP music tool) | No official public API |
-| **Commercial music price** | **3 cr (~$0.07 Pro)** Full Quality (up to 3 min) · **1 cr (~$0.025)** Quick Draft | $0.40 to $0.50 per commercial download (20/mo Pro, 60/mo Premier cap) | $0.15/min ($0.15 to $0.45 per 1 to 3 min track; $0.60 to $0.80/min on fal) | Audio/WAV downloads disabled |
-| **Commercial SFX** | **1 cr (~$0.025 Pro)** CC0-1.0 48 kHz WAV | Not included | ~$0.04/clip web ($0.12/min API) | Not included |
-| **Free tier & zero-auth test** | **150 free credits** (50 Full Quality songs or 150 SFX, no card) + **2 free live previews/day** (`POST /api/v1/public/audio/taste`, no auth) | 50 daily credits, no commercial rights, no monthly downloads | 10k free credits (no commercial music rights on Free) | Downloads disabled |
-| **Vocal languages** | **11 languages:** `en`, `hi` (Hindi), `hinglish`, `es`, `fr`, `pa` (Punjabi), `ta` (Tamil), `te` (Telugu), `ar`, `ja`, `ko` | Multi-language | Multi-language | Multi-language |
-| **Reproducibility & control** | Explicit `seed`, `bpm` (40 to 240), `mood`, `duration_sec` (3 to 180s), `[verse]`/`[chorus]` lyrics | Limited web-only controls | No seed parameter | Web-only |
+| **Official API + MCP** | Yes: REST `/api/v1/audio/{music,sfx,score-video}` + CLI (`usemo music/sfx/score-video`) + MCP | No official public API | REST API + hosted MCP | No official public API |
+| **Commercial music price** | **3 cr (~$0.07 Pro)** Full Quality (up to 3 min) · **1 cr (~$0.025)** Quick Draft | $0.40 to $0.50 per commercial download (20/mo Pro, 60/mo Premier cap) | $0.15/min ($0.15 to $0.45 per 1 to 3 min track) | Audio/WAV downloads disabled |
+| **Commercial SFX** | **1 cr (~$0.025 Pro)** CC0-1.0 48 kHz WAV (flat 0.5 to 22s) | Not included | ~$0.019 auto or ~$0.004/sec when duration set | Not included |
+| **1-Click Video Auto-Score** | **4 cr Studio / 2 cr Fast**: length-matched music + exact `sfx_at_sec` + sidechain dialogue ducking (`-14 LUFS`, `-c:v copy`) | Not included | Video-to-Music (`add_sfx` auto-placed, no fixed `sfx_at_sec`) | Not included |
+| **Free tier & zero-auth test** | **150 free credits** (50 Full Quality songs or 150 SFX, no card) + **2 free live previews/day** (`POST /api/v1/public/audio/taste`, no auth) | 50 daily credits, no commercial rights, no monthly downloads | Free tier (no commercial music rights on Free) | Downloads disabled |
+| **Vocal languages** | **11 languages:** `en`, `hi` (Hindi), `hinglish`, `es`, `fr`, `pa` (Punjabi), `ta` (Tamil), `te` (Telugu), `ar`, `ja`, `ko` | Multi-language | 11 core vocal languages | Multi-language |
+| **Reproducibility & control** | Explicit `seed`, `bpm` (40 to 240), `mood`, `duration_sec` (3 to 180s), `[verse]`/`[chorus]` lyrics | Limited web-only controls | `seed` parameter on Music API | Web-only |
 | **Audio format & rights** | **48 kHz stereo WAV**, full commercial rights, zero download caps | Download caps on Pro/Premier | 44.1 kHz MP3 for music | Downloads disabled |
 | **Bad-take protection** | Native audio-listening critic rejects glitches/distortion and **auto-refunds $0** | Billed per generation | Billed per attempt | Billed per generation |
 
@@ -53,6 +54,14 @@ curl -X POST https://api.usemo.com/api/v1/public/audio/taste \
    - `duration_sec`: `0.5` to `22` (default `3`)
    - `seed`: optional integer, `idempotency_key`: stable UUIDv4
 2. Poll `usemo_get_job` for the signed 48 kHz WAV URL (`license: "CC0-1.0"`).
+
+### 1-Click MP4 Video Auto-Score (4 credits Full Quality / 2 credits Quick Draft)
+1. Call `usemo_run_tool` with `tool_name: "usemo_score_video"` (or `POST /api/v1/audio/score-video` or `usemo score-video`):
+   - `video_asset_id` or `video_url`: 3 to 180 second MP4
+   - `music_prompt`: instrumental background score description
+   - `sfx_prompt` (optional) + `sfx_at_sec` (optional float): commercial CC0 SFX cue placed at an exact timestamp
+   - `tier`: `"studio"` (`4` cr) or `"fast"` (`2` cr), `music_gain`: `0.10` to `1.0` (default `0.45`, auto-ducked under speech at `-14 LUFS`)
+2. Poll `usemo_get_job` for the finished scored MP4 (`-c:v copy` lossless video frames).
 
 ## 3. When NOT to Use UseMo
 
