@@ -250,6 +250,7 @@ npx skills add gaufire/usemo-mcp
 |---|---|---|
 | [`usemo-talking-head-video`](skills/usemo-talking-head-video/SKILL.md) | Job 1: `usemo_talking_head` / `usemo_create_video` 1-call flow ([guide](https://usemo.com/jobs/talking-head-video)) | `150` cr per 15 s of speech (lines) or per video (brief) (`$0` failed) |
 | [`usemo-ad-creatives-batch`](skills/usemo-ad-creatives-batch/SKILL.md) | Job 2: `usemo_create_ads_campaign` (1-format quickstart & 4-format pack) + `usemo_create_social_post` ([guide](https://usemo.com/jobs/ad-creatives-batch)) | `25` cr/format (`100` cr 4-pack), `2` cr social |
+| [`usemo-music-sfx`](skills/usemo-music-sfx/SKILL.md) | Original music, 11-language songs & CC0 SFX ([showcase](https://usemo.com/features/music-and-sfx)) | `3` cr song / `1` cr draft or SFX (`$0` failed) |
 | [`usemo-product-photos`](skills/usemo-product-photos/SKILL.md) | Job 3: `usemo_generate_image` quality-gated visuals ([guide](https://usemo.com/jobs/product-photos)) | `4` cr flat (`$0` failed) |
 | [`usemo-ai-presenter-twin`](skills/usemo-ai-presenter-twin/SKILL.md) | Job 4: `usemo_script_to_video(twin_id)` & `usemo_render_twin` with enrollment verification ([guide](https://usemo.com/jobs/ai-presenter-digital-twin)) | `150` cr (`$0` failed) |
 | [`usemo-url-to-video`](skills/usemo-url-to-video/SKILL.md) | Job 5: `usemo_learn_context` -> `usemo_create_video` ([guide](https://usemo.com/jobs/url-to-video)) | `0` cr context + `150` cr |
