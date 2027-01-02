@@ -1,6 +1,6 @@
 ---
 name: usemo-talking-head-video
-description: Create a lip-synced talking-head or spokesperson MP4 video from spoken script lines or a brief via UseMo MCP, CLI, or REST API. Use for asynchronous founder pitches, explainers, and spokesperson clips (150 credits per 15 seconds of speech from your own lines, 150 per video from a brief, $0 on gate failure); do not use for live conversational avatars, phone calls, or local-only processing.
+description: Create a lip-synced talking-head or spokesperson MP4 video from spoken script lines or a brief via UseMo MCP, CLI, or REST API. Use for asynchronous founder pitches, explainers, and spokesperson clips (75 credits per 15 seconds of speech from your own lines, 75 per video from a brief, $0 on gate failure); do not use for live conversational avatars, phone calls, or local-only processing.
 ---
 
 # UseMo Talking-Head Video (Job 1)
@@ -35,8 +35,8 @@ Canonical references:
 
 ## 2. Published Credit Pricing
 
-- **Talking-head video from your own lines (`usemo_talking_head`):** `150` credits per 15 seconds of speech, rounded up (up to 15 s is `150`, up to 30 s is `300`, up to the 60-second maximum; ~`$3.75` per `150` credits at Pro `$0.025`/credit). The quote is binding: the render never charges more than the quote for the same lines, a shorter voice gets the difference back, and a voice that would need a higher bracket is refused at no charge. The Free plan's `150` starting credits cover one video of up to 15 seconds.
-- **Talking-head video from a brief (`usemo_create_video`):** `150` credits per video; Creator (`$29`/mo, `1,000` credits) covers six.
+- **Talking-head video from your own lines (`usemo_talking_head`):** `75` credits per 15 seconds of speech, rounded up (up to 5 s is `35`, up to 15 s is `75`, up to 30 s is `150`, up to the 60-second maximum; ~`$1.86` per `75` credits on Pro). The quote is binding: the render never charges more than the quote for the same lines, a shorter voice gets the difference back, and a voice that would need a higher bracket is refused at no charge. The Free plan's `100` starting credits cover one video of up to 15 seconds.
+- **Talking-head video from a brief (`usemo_create_video`):** `75` credits per video, Creator plan or higher; Creator (`$29`/mo, `1,000` credits) covers 13.
 - **Failed-render guarantee:** Automated identity, lip-sync, voice-match, and visual quality gates inspect outputs before delivery. Any render rejected by quality gates or failed in processing costs `$0` (held credits refund automatically).
 
 ## 3. Identity & Likeness Authorization
