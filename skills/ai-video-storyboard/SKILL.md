@@ -22,8 +22,8 @@ Canonical references:
    - Use `usemo_discover_tools` (`query: "storyboard"`) to access `usemo_plan_video` and `usemo_quote_cost`, or call `usemo_estimate_cost` / `POST /api/v1/video/talking-head/quote` for multi-line presenter scenes.
    - Review spoken lines so each ~8-second shot carries one natural sentence, and present the exact credit tiers to the user before spending credits:
      - Presenter look-and-voice proof (`mode: "proof"`): `0` credits.
-     - 480p storyboarded draft (`usemo_create_video` draft): `120` credits (fits inside the `150`-credit Free sandbox).
-     - Full HD 1080p upgrade after draft approval: `+30` credits (`150` credits total).
+     - 480p storyboarded draft (`usemo_create_video` draft): `60` credits per started 15 seconds where draft mode is enabled (`usemo_create_video` needs the Creator plan or higher).
+     - Full HD 1080p upgrade after draft approval: `+15` credits (`75` credits total).
 4. **Render, inspect in Storyboard Director, and poll bounded:**
    - Submit with a unique `idempotency_key` (`usemo_create_video`, `usemo_talking_head`, or `usemo_script_to_video`).
    - Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) until terminal status. Every clip runs through lip-sync, identity, and visual coherence gates; failed renders refund automatically at `$0`.

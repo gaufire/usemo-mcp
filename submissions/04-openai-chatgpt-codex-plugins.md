@@ -16,7 +16,7 @@ Upload `/tmp/usemo-openai-plugin-0.2.5.zip` in `https://platform.openai.com/plug
 
 ## 2. OpenAI Policy & Commerce Compliance Notes
 
-- **Digital Commerce Rule (`commerce: false`):** OpenAI restricts in-chat checkout to physical goods. UseMo sets `"commerce": false` in `plugin.json`: the connector consumes existing workspace credits (`150` free starting credits included on signup) and never triggers in-chat payment checkout or subscription purchase flows. Account billing management stays external on `https://app.usemo.com/settings`.
+- **Digital Commerce Rule (`commerce: false`):** OpenAI restricts in-chat checkout to physical goods. UseMo sets `"commerce": false` in `plugin.json`: the connector consumes existing workspace credits (`100` free starting credits included on signup) and never triggers in-chat payment checkout or subscription purchase flows. Account billing management stays external on `https://app.usemo.com/settings`.
 - **Interactive UI (`io.modelcontextprotocol/ui` + `openai/outputTemplate`):** Every UI-backed tool declares both `_meta.ui.resourceUri` and `_meta["openai/outputTemplate"]` pointing to CSP-locked (`default-src 'none'`, `connect-src 'none'`) HTML5 widgets with zero `innerHTML` sinks.
 - **Likeness & Biometric Safety:** Unconsented face/voice swaps are refused at both prompt/skill layer and API validation (`consent_confirmed=true` required).
 

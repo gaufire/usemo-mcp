@@ -32,5 +32,5 @@
 
 - **Does the connector process biometric or likeness media?** Optional. Product photography, ad packs, social posts, and stock presenters require zero user likeness uploads. Custom headshots, AI presenter twins, and meme/GIF face swaps require explicit adult consent (`consent_confirmed=true`) per `docs/LIKENESS-AND-CONSENT.md`.
 - **Are customer workspace assets used to train foundation models?** No. Workspace uploads and Brand Kits are scoped to the customer's workspace.
-- **Does the connector charge payment cards directly inside agent sessions?** No. Paid tools deduct from existing workspace credits (`150` free starting credits on new accounts; `$0` automatic refund on failed quality checks).
+- **Does the connector charge payment cards directly inside agent sessions?** No. Paid tools deduct from existing workspace credits (`100` free starting credits on new accounts; `$0` automatic refund on failed quality checks).
 - **Non-MFA Test Credentials:** Provide the dedicated `marketplace-review@usemo.com` sandbox credentials from `00-reviewer-account-and-preflight.md` and keep the account active permanently for Meta Muse continuous health probes.

@@ -1,6 +1,6 @@
 ---
 name: usemo-ad-creatives-batch
-description: Generate on-brand multi-format ad creatives (1 format for 25 credits or full 4-format pack for 100 credits, both fitting Free 150 credits) and branded social graphics (2 credits) via UseMo MCP, CLI, or REST API. Use for ready-to-run raster ad packs; do not use for editable Figma/Canva/SVG files or direct social ad scheduling.
+description: Generate on-brand multi-format ad creatives (1 format for 25 credits or full 4-format pack for 100 credits, both fitting Free 100 credits) and branded social graphics (2 credits) via UseMo MCP, CLI, or REST API. Use for ready-to-run raster ad packs; do not use for editable Figma/Canva/SVG files or direct social ad scheduling.
 ---
 
 # UseMo Ad Creatives Batch & Social Graphics (Job 2)
@@ -17,12 +17,12 @@ Canonical references:
 1. **Inspect workspace and credits (read-only):**
    Call `usemo_whoami` (`GET /api/v1/whoami`) to confirm `credits_remaining`, plan tier, and workspace context.
 2. **Estimate cost and check Free-tier fit (read-only):**
-   - For ad campaigns, call `usemo_estimate_cost` with `operation: "ads_campaign"` and the desired `formats` list (`["instagram_square"]` for the 25-credit single-format quickstart, or `["instagram_square", "stories", "youtube", "linkedin"]` for the 100-credit 4-format pack, both fitting inside the 150-credit Free sandbox).
+   - For ad campaigns, call `usemo_estimate_cost` with `operation: "ads_campaign"` and the desired `formats` list (`["instagram_square"]` for the 25-credit single-format quickstart, or `["instagram_square", "stories", "youtube", "linkedin"]` for the 100-credit 4-format pack, both fitting inside the 100-credit Free sandbox).
    - For a single branded social graphic, call `usemo_estimate_cost` with `operation: "social_post"`.
 3. **Submit the job with an idempotency key:**
    - **Multi-format or single-format ad campaign:** Call `usemo_create_ads_campaign` (`POST /api/v1/collateral/ads-campaign`) with `hook`, `cta`, `visual_context`, `formats`, optional `brand_id`, and `idempotency_key`.
-     - **Single-format quickstart (25 credits):** pass `formats: ["instagram_square"]` (fits comfortably inside the 150 starting credits on the Free plan).
-     - **Full 4-format pack (100 credits):** pass `formats: ["instagram_square", "stories", "youtube", "linkedin"]` (Instagram 1:1, Stories 9:16, YouTube 16:9, LinkedIn 1:1; also fits inside Free 150 credits).
+     - **Single-format quickstart (25 credits):** pass `formats: ["instagram_square"]` (fits comfortably inside the 100 starting credits on the Free plan).
+     - **Full 4-format pack (100 credits):** pass `formats: ["instagram_square", "stories", "youtube", "linkedin"]` (Instagram 1:1, Stories 9:16, YouTube 16:9, LinkedIn 1:1; also fits inside Free 100 credits).
    - **Branded social post graphic (2 credits):** Call `usemo_run_tool` with `usemo_create_social_post` (`POST /api/v1/collateral/social-post`) with `headline`, optional `subtext`, `cta`, `aspect_ratio`, `input_image`, `brand_id`, and `idempotency_key`.
 4. **Poll asynchronously to completion:**
    - `usemo_create_ads_campaign` dispatches one job per requested format and returns `{ "jobs": { "<format>": { "job_id": "..." } } }`. Poll **each** format's `job_id` independently via `usemo_get_job` (`GET /api/v1/jobs/{job_id}`).

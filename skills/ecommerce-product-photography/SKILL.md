@@ -15,7 +15,7 @@ Canonical references:
 ## 1. Workflow
 
 1. **Check workspace and credit posture (`0` credits, read-only):**
-   Call `usemo_whoami` (`GET /api/v1/whoami`) to confirm `credit_posture.ready_for_paid_renders` and remaining credits (`150` free starting credits on new workspaces).
+   Call `usemo_whoami` (`GET /api/v1/whoami`) to confirm `credit_posture.ready_for_paid_renders` and remaining credits (`100` free starting credits on new workspaces).
 2. **Load Brand Kit or product context (`0` credits):**
    Call `usemo_get_brand_context` or `usemo_learn_context` (from the store's public product or brand URL) so lighting mood, surface materials, and palette stay consistent across SKUs.
 3. **Estimate credits before rendering (`0` credits, read-only):**

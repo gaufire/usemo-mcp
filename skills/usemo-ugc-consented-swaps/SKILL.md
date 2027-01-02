@@ -34,7 +34,7 @@ Canonical references:
 ## 2. Published Credit Pricing
 
 - **Meme face swap (`usemo_meme_face_swap`):** `3` credits (~`$0.08` at Pro `$0.025`/credit).
-- **GIF face swap (`usemo_gif_face_swap`):** `25` credits (~`$0.63` at Pro `$0.025`/credit; up to `6` GIF swaps on Free `150` starting credits).
+- **GIF face swap (`usemo_gif_face_swap`):** `25` credits (~`$0.63` at Pro `$0.025`/credit; one free GIF swap on the Free plan).
 - **UGC creator video (`usemo_create_video`):** `150` credits (~`$3.75` at Pro `$0.025`/credit).
 - **Failed-render guarantee:** Pre-generation HTTP `422` refusals and quality-gate rejections cost `$0` (held credits refund automatically).
 
