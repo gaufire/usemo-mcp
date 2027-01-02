@@ -26,12 +26,18 @@ Rules:
 Applies to:
 - `usemo_synthesize_voice` (`POST /api/v1/twins/{twin_id}/voice/synthesize`)
 - `usemo_render_twin` (`POST /api/v1/twins/{twin_id}/avatar/render`)
-- Twin-backed video and image routes (`twin_id`)
+- Twin-backed video and image routes (`twin_id`), including `usemo_create_ugc_video`
 
 Rules:
 - Digital twin enrollment requires recorded consent in the workspace consent ledger (`TwinConsent`) before voice synthesis, avatar rendering, or twin-backed media generation can execute.
 - Consent grants are scope-aware (`voice`, `avatar`, `content`), timestamped (`verified_at`), auditable (`/api/v1/twins/{twin_id}/audit`), optionally expiring, and revocable at any time (`/api/v1/twins/{twin_id}/revoke`).
 - Request-level boolean flags never bypass the durable consent ledger. Missing, out-of-scope, expired, or revoked twin consent blocks execution with `twin_consent_required` prior to provider spend.
+
+### C. UGC Creator Videos and Re-Cast
+
+- `usemo_create_ugc_video` (`POST /api/v1/video/ugc`): a presenter photo (`face_image_url` or `face_asset_id`) requires `consent_confirmed: true`. The hosted MCP tool answers `CONSENT_REQUIRED` and the SDK answers `consent_required` before any request is sent. The REST route also refuses a missing confirmation with HTTP `422`. A `twin_id` relies on the consent recorded for that twin, so omit the flag.
+- `usemo_recast_video`: the tool schema requires `consent_confirmed: true` (`const: true`) on every request. It confirms the user may use both the photo and the reference video, and that every real person shown or heard is an adult who gave permission. The MCP tool and the SDK enforce this check.
+- Agents must ask the user first and never set `consent_confirmed: true` on their behalf.
 
 ---
 
