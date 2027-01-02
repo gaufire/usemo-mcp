@@ -37,7 +37,7 @@ curl -X POST https://api.usemo.com/api/v1/public/audio/taste \
 ```
 
 ### Full Quality Music or Multilingual Vocal Song (3 credits / ~$0.07; Fast Draft = 1 credit / ~$0.025)
-1. Call `usemo_run_tool` with `tool_name: "usemo_generate_music"` (or `POST /api/v1/audio/music` with `X-Idempotency-Key`):
+1. Call `usemo_run_tool` with `name: "usemo_generate_music"` (or `POST /api/v1/audio/music` with `X-Idempotency-Key`):
    - `prompt`: genre, instruments, mood and production cues (2 to 2000 chars)
    - `duration_sec`: `3` to `180` (default `30`)
    - `tier`: `"studio"` (`3` cr, flagship 50-step Full Quality) or `"fast"` (`1` cr, 8-step Quick Draft)
@@ -49,14 +49,14 @@ curl -X POST https://api.usemo.com/api/v1/public/audio/taste \
 2. Poll `usemo_get_job` (`GET /api/v1/jobs/{job_id}`) until `status: "completed"`, then read `result_urls[0]` (48 kHz stereo WAV).
 
 ### Commercial CC0-1.0 Sound Effect (1 credit / ~$0.025)
-1. Call `usemo_run_tool` with `tool_name: "usemo_generate_sfx"` (or `POST /api/v1/audio/sfx`):
+1. Call `usemo_run_tool` with `name: "usemo_generate_sfx"` (or `POST /api/v1/audio/sfx`):
    - `prompt`: sound description (for example `"crisp mechanical camera shutter click"`, `"warm UI chime"`, `"gentle rain ambience"`)
    - `duration_sec`: `0.5` to `22` (default `3`)
    - `seed`: optional integer, `idempotency_key`: stable UUIDv4
 2. Poll `usemo_get_job` for the signed 48 kHz WAV URL (`license: "CC0-1.0"`).
 
 ### 1-Click MP4 Video Auto-Score (4 credits Full Quality / 2 credits Quick Draft)
-1. Call `usemo_run_tool` with `tool_name: "usemo_score_video"` (or `POST /api/v1/audio/score-video` or `usemo score-video`):
+1. Call `usemo_run_tool` with `name: "usemo_score_video"` (or `POST /api/v1/audio/score-video` or `usemo score-video`):
    - `video_asset_id` or `video_url`: 3 to 180 second MP4
    - `music_prompt`: instrumental background score description
    - `sfx_prompt` (optional) + `sfx_at_sec` (optional float): commercial CC0 SFX cue placed at an exact timestamp
