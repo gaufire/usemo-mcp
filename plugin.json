@@ -46,8 +46,8 @@
         "rules/usemo.mdc"
       ],
       "agentsTemplate": "templates/AGENTS.md",
-      "coreToolCount": 18,
-      "extendedToolCount": 66,
+      "coreToolCount": 14,
+      "extendedToolCount": 79,
       "focusedMcpRemotes": [
         "https://api.usemo.com/mcp/brand",
         "https://api.usemo.com/mcp/video",
@@ -74,7 +74,7 @@
           "Estimate credit costs and Free-tier fit read-only before spending",
           "Interact with SEP-1865 MCP Apps (Asset Gallery, Brand Kit Picker, Storyboard Director, Batch Campaign Grid)",
           "Generate asynchronous talking-head videos, twin clips, product photos, headshots, ad campaigns, social posts, articles, and PPTX decks",
-          "Poll job status with bounded waits, discover 73 extended tools (87 total, including usemo_analyze_audio, usemo_inspect_video, usemo_clean_image_marks, usemo_edit_video, usemo_render_performance_clip, usemo_create_music_video, usemo_generate_music, usemo_generate_sfx & usemo_score_video), and inspect OpenAPI contracts offline"
+          "Poll job status with bounded waits, discover 79 extended tools (93 total, including usemo_create_ugc_video, usemo_recast_video, usemo_analyze_audio, usemo_inspect_video, usemo_clean_image_marks, usemo_edit_video, usemo_render_performance_clip, usemo_create_music_video, usemo_generate_music, usemo_generate_sfx & usemo_score_video), and inspect OpenAPI contracts offline"
         ],
         "websiteURL": "https://usemo.com",
         "supportURL": "https://usemo.com/agents",
