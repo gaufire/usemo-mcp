@@ -181,7 +181,26 @@ See the full routing tree at [https://usemo.com/agents/start.md](https://usemo.c
 | 6 | [**Identity-locked corporate & LinkedIn headshots**](https://usemo.com/jobs/corporate-headshots) | `usemo_create_profile_pic` (`POST /api/v1/image/profile-pic`) | `5` cr (`$0` on gate failure) | Not for government ID, passport, or biometric verification photos, unconsented third-party photos, or minors. |
 | 7 | [**UGC ads & consented reaction / meme / GIF swaps**](https://usemo.com/jobs/ugc-and-face-swap) | `usemo_run_tool` (`usemo_gif_face_swap`, `usemo_meme_face_swap`), `usemo_create_video`, `POST /api/v1/video/face-swap` | `25` cr GIF swap; `3` cr meme swap; `150` cr UGC video | Hard `422` refusal when authorization is missing or out of policy (unconsented likenesses, public figures without permission, minors under 18, NSFW media). Not for offline browser-local captioning (use [usemo.com/tools](https://usemo.com/tools)). |
 
-UseMo also exposes `73` extended tools via `usemo_discover_tools` and `usemo_run_tool`, including free audio beat/energy analysis (`usemo_analyze_audio` → `POST /api/v1/audio/analyze`), free video inspection + labeled timestamped contact sheets (`usemo_inspect_video` → `POST /api/v1/video/inspect`), incidental logo/text cleanup (`usemo_clean_image_marks` → `POST /api/v1/edit/clean-marks`, `3` cr), single-pass declarative video editing (`usemo_edit_video` → `POST /api/v1/video/edit`, `2` cr), audio-locked live performance clips (`usemo_render_performance_clip` → `POST /api/v1/video/performance-clip`), beat-synced multi-shot music videos (`usemo_create_music_video` → `POST /api/v1/video/music-video`, including `2` cr `animatic_only` previews), broadcast-mastered music & 11-language songs (`usemo_generate_music` → `POST /api/v1/audio/music`, `1` cr fast / `3` cr studio), commercial-safe `CC0-1.0` sound effects (`usemo_generate_sfx` → `POST /api/v1/audio/sfx`, `1` cr), 1-click video auto-scoring with timed SFX and sidechain dialogue ducking (`usemo_score_video` → `POST /api/v1/audio/score-video`, `2` cr fast / `4` cr studio), `.pptx` presentation decks (`usemo_create_deck`), social post graphics (`usemo_create_social_post`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), offline OpenAPI inspection (`usemo_openapi_get`), and Cartoon Studio episodes (`usemo_cartoon_*`).
+UseMo also exposes `73` extended tools via `usemo_discover_tools` and `usemo_run_tool`, including free audio beat/energy analysis (`usemo_analyze_audio` → `POST /api/v1/audio/analyze`), free video inspection + labeled timestamped contact sheets (`usemo_inspect_video` → `POST /api/v1/video/inspect`), incidental logo/text cleanup (`usemo_clean_image_marks` → `POST /api/v1/edit/clean-marks`, `3` cr), single-pass declarative video editing with automatic captions, timed text overlays and subject-following reframing (`usemo_edit_video` → `POST /api/v1/video/edit`, `2` cr), audio-locked live performance clips (`usemo_render_performance_clip` → `POST /api/v1/video/performance-clip`), beat-synced multi-shot music videos (`usemo_create_music_video` → `POST /api/v1/video/music-video`, including `2` cr `animatic_only` previews), broadcast-mastered music & 11-language songs (`usemo_generate_music` → `POST /api/v1/audio/music`, `1` cr fast / `3` cr studio), commercial-safe `CC0-1.0` sound effects (`usemo_generate_sfx` → `POST /api/v1/audio/sfx`, `1` cr), 1-click video auto-scoring with timed SFX and sidechain dialogue ducking (`usemo_score_video` → `POST /api/v1/audio/score-video`, `2` cr fast / `4` cr studio), `.pptx` presentation decks (`usemo_create_deck`), social post graphics (`usemo_create_social_post`), SEO articles (`usemo_create_article`), storyboard planning (`usemo_plan_video`), job cancellation with credit refund (`usemo_cancel_job`), twin management (`usemo_list_twins`, `usemo_synthesize_voice`), offline OpenAPI inspection (`usemo_openapi_get`), and Cartoon Studio episodes (`usemo_cartoon_*`).
+
+### Caption and reframe a video in one call
+
+`usemo_edit_video` (`POST /api/v1/video/edit`, `2` cr) can burn in automatic captions (`captions`), add up to 20 timed `text_overlays`, and reframe with `framing` (`center`, `subject`, `fit` or `blur`) in the same pass as the cut. Send this as `params` to `usemo_run_tool`:
+
+```json
+{
+  "name": "usemo_edit_video",
+  "arguments": {
+    "clips": [{"media": "https://example.com/interview.mp4"}],
+    "aspect_ratio": "9:16",
+    "framing": "subject",
+    "captions": true,
+    "text_overlays": [{"text": "Three hiring mistakes", "position": "top", "end_sec": 4}]
+  }
+}
+```
+
+After the job completes, `usemo_get_asset` returns the caption cues and an SRT link in `metadata_json.engine.captions`. See [`usemo-video-editing`](skills/usemo-video-editing/SKILL.md) for every option.
 
 ---
 
@@ -251,7 +270,7 @@ npx skills add gaufire/usemo-mcp
 | [`usemo-talking-head-video`](skills/usemo-talking-head-video/SKILL.md) | Job 1: `usemo_talking_head` / `usemo_create_video` 1-call flow ([guide](https://usemo.com/jobs/talking-head-video)) | `150` cr per 15 s of speech (lines) or per video (brief) (`$0` failed) |
 | [`usemo-ad-creatives-batch`](skills/usemo-ad-creatives-batch/SKILL.md) | Job 2: `usemo_create_ads_campaign` (1-format quickstart & 4-format pack) + `usemo_create_social_post` ([guide](https://usemo.com/jobs/ad-creatives-batch)) | `25` cr/format (`100` cr 4-pack), `2` cr social |
 | [`usemo-music-sfx`](skills/usemo-music-sfx/SKILL.md) | Original music, 11-language songs & CC0 SFX ([showcase](https://usemo.com/features/music-and-sfx)) | `3` cr song / `1` cr draft or SFX (`$0` failed) |
-| [`usemo-video-editing`](skills/usemo-video-editing/SKILL.md) | Audio beat analysis, video inspection + contact sheet, logo cleanup, single-pass editor & beat-synced music videos | `0` cr inspect/analyze · `2` cr edit/animatic · `3` cr clean (`$0` failed) |
+| [`usemo-video-editing`](skills/usemo-video-editing/SKILL.md) | Audio beat analysis, video inspection + contact sheet, logo cleanup, single-pass editor with captions, text overlays & reframing, and beat-synced music videos | `0` cr inspect/analyze · `2` cr edit/animatic · `3` cr clean (`$0` failed) |
 | [`usemo-product-photos`](skills/usemo-product-photos/SKILL.md) | Job 3: `usemo_generate_image` quality-gated visuals ([guide](https://usemo.com/jobs/product-photos)) | `4` cr flat (`$0` failed) |
 | [`usemo-ai-presenter-twin`](skills/usemo-ai-presenter-twin/SKILL.md) | Job 4: `usemo_script_to_video(twin_id)` & `usemo_render_twin` with enrollment verification ([guide](https://usemo.com/jobs/ai-presenter-digital-twin)) | `150` cr (`$0` failed) |
 | [`usemo-url-to-video`](skills/usemo-url-to-video/SKILL.md) | Job 5: `usemo_learn_context` -> `usemo_create_video` ([guide](https://usemo.com/jobs/url-to-video)) | `0` cr context + `150` cr |
